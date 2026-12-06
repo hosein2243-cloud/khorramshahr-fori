@@ -62,8 +62,7 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
   const { error } = await supabaseClient.from('orders').insert([order]);
 
   if (error) {
-    alert('ثبت سفارش انجام نشد. دوباره تلاش کن.');
-    console.error(error);
+   alert('خطای ثبت سفارش: ' + error.message);
   } else {
     alert('سفارش شما با موفقیت ثبت شد!');
     this.reset();
