@@ -39,14 +39,11 @@ button{background:#087f5b;color:white;border:0;font-weight:bold}
 </div>
 <p class="note">خرمشهر فوری ❤️</p>
 </main>
-
-const SUPABASE_URL = 'https://dinbzmcgpdeckyoilovo.supabase.co;
+  <script>
+const SUPABASE_URL = 'https://dinbzmcgpdeckyoilovo.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_mS3LZfMebbBGmVGzxrrOXw_-zuGQzCQ;
 
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 document.getElementById('orderForm').addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -63,22 +60,19 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
     status: 'new'
   };
 
-  const { error } = await supabaseClient
-    .from('orders')
-    .insert([order]);
+  const { error } = await supabaseClient.from('orders').insert([order]);
 
   if (error) {
     alert('ثبت سفارش انجام نشد. دوباره تلاش کن.');
     console.error(error);
-    button.disabled = false;
-    button.textContent = 'ثبت درخواست سفارش';
   } else {
     alert('سفارش شما با موفقیت ثبت شد!');
     this.reset();
-    button.disabled = false;
-    button.textContent = 'ثبت درخواست سفارش';
   }
-});
 
+  button.disabled = false;
+  button.textContent = 'ثبت درخواست سفارش';
+});
+</script>
 </body>
 </html>
