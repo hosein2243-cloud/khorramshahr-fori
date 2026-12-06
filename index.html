@@ -39,11 +39,46 @@ button{background:#087f5b;color:white;border:0;font-weight:bold}
 </div>
 <p class="note">خرمشهر فوری ❤️</p>
 </main>
-<script>
-document.getElementById('orderForm').addEventListener('submit',function(e){
-e.preventDefault();
-alert('درخواست شما ثبت آزمایشی شد. اتصال سامانه سفارش‌ها در مرحله بعد انجام می‌شود.');
+
+const SUPABASE_URL = 'آدرس_PROJECT_URL';
+const SUPABASE_KEY = 'کلید_PUBLISHABLE';
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const button = this.querySelector('button');
+  button.disabled = true;
+  button.textContent = 'در حال ثبت سفارش...';
+
+  const order = {
+    customer_name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    address: document.getElementById('address').value,
+    product_name: document.getElementById('details').value,
+    status: 'new'
+  };
+
+  const { error } = await supabaseClient
+    .from('orders')
+    .insert([order]);
+
+  if (error) {
+    alert('ثبت سفارش انجام نشد. دوباره تلاش کن.');
+    console.error(error);
+    button.disabled = false;
+    button.textContent = 'ثبت درخواست سفارش';
+  } else {
+    alert('سفارش شما با موفقیت ثبت شد!');
+    this.reset();
+    button.disabled = false;
+    button.textContent = 'ثبت درخواست سفارش';
+  }
 });
-</script>
+
 </body>
 </html>
