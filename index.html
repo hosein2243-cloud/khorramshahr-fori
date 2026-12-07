@@ -170,5 +170,123 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
   button.textContent = '🚀 ثبت درخواست سفارش';
 });
 </script>
+  
+<section style="max-width:500px;margin:30px auto;padding:20px;background:#f0f8f2;border-radius:16px;text-align:center;direction:rtl;">
+  <h2>📦 پیگیری سفارش</h2>
+  <p>شماره سفارش و شماره موبایلت رو وارد کن</p>
+
+  <input id="trackId" type="number" placeholder="شماره سفارش"
+    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
+
+  <input id="trackPhone" type="tel" placeholder="شماره موبایل"
+    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
+
+  <button id="trackButton" type="button"
+    style="padding:12px 25px;background:#16834a;color:white;border:0;border-radius:8px;">
+    پیگیری سفارش
+  </button>
+
+  <p id="trackResult" style="white-space:pre-line;margin-top:15px;"></p>
+</section>
+
+<script>
+document.getElementById('trackButton').addEventListener('click', async function () {
+  const id = document.getElementById('trackId').value.trim();
+  const phone = document.getElementById('trackPhone').value.trim();
+  const result = document.getElementById('trackResult');
+
+  if (!id || !phone) {
+    result.textContent = 'شماره سفارش و موبایل را وارد کن.';
+    return;
+  }
+
+  this.disabled = true;
+  result.textContent = 'در حال بررسی...';
+
+  try {
+    const { data, error } = await supabaseClient.rpc('track_order', {
+      p_order_id: Number(id),
+      p_phone: phone
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      result.textContent = 'سفارشی با این شماره و موبایل پیدا نشد.';
+    } else {
+      const order = data[0];
+      result.textContent =
+        'شماره سفارش: ' + order.order_id +
+        '\nشرح سفارش: ' + order.product_name +
+        '\nمبلغ: ' + (order.amount ?? 'هنوز مشخص نشده') +
+        '\nوضعیت: ' + order.status +
+        '\nتاریخ ثبت: ' + new Date(order.created_at).toLocaleString('fa-IR');
+    }
+  } catch (error) {
+    result.textContent = 'خطا در پیگیری: ' + error.message;
+  } finally {
+    this.disabled = false;
+  }
+});
+</script>
+
+<section style="max-width:500px;margin:30px auto;padding:20px;background:#f0f8f2;border-radius:16px;text-align:center;direction:rtl;">
+  <h2>📦 پیگیری سفارش</h2>
+  <p>شماره سفارش و شماره موبایلت رو وارد کن</p>
+
+  <input id="trackId" type="number" placeholder="شماره سفارش"
+    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
+
+  <input id="trackPhone" type="tel" placeholder="شماره موبایل"
+    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
+
+  <button id="trackButton" type="button"
+    style="padding:12px 25px;background:#16834a;color:white;border:0;border-radius:8px;">
+    پیگیری سفارش
+  </button>
+
+  <p id="trackResult" style="white-space:pre-line;margin-top:15px;"></p>
+</section>
+
+<script>
+document.getElementById('trackButton').addEventListener('click', async function () {
+  const id = document.getElementById('trackId').value.trim();
+  const phone = document.getElementById('trackPhone').value.trim();
+  const result = document.getElementById('trackResult');
+
+  if (!id || !phone) {
+    result.textContent = 'شماره سفارش و موبایل را وارد کن.';
+    return;
+  }
+
+  this.disabled = true;
+  result.textContent = 'در حال بررسی...';
+
+  try {
+    const { data, error } = await supabaseClient.rpc('track_order', {
+      p_order_id: Number(id),
+      p_phone: phone
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      result.textContent = 'سفارشی با این شماره و موبایل پیدا نشد.';
+    } else {
+      const order = data[0];
+      result.textContent =
+        'شماره سفارش: ' + order.order_id +
+        '\nشرح سفارش: ' + order.product_name +
+        '\nمبلغ: ' + (order.amount ?? 'هنوز مشخص نشده') +
+        '\nوضعیت: ' + order.status +
+        '\nتاریخ ثبت: ' + new Date(order.created_at).toLocaleString('fa-IR');
+    }
+  } catch (error) {
+    result.textContent = 'خطا در پیگیری: ' + error.message;
+  } finally {
+    this.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
