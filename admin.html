@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت خرمشهر فوری</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: Tahoma, sans-serif; background:#f2f4f7; margin:0; padding:18px; }
+    .box { max-width:750px; margin:20px auto; background:white; padding:20px; border-radius:14px; }
+    input,button,select { box-sizing:border-box; width:100%; padding:13px; margin:8px 0; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+    button { background:#087e62; color:white; border:0; cursor:pointer; }
+    .order { border:1px solid #ddd; border-radius:10px; padding:14px; margin:12px 0; }
+    .muted { color:#666; font-size:13px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🚀 پنل مدیریت خرمشهر فوری</h2>
+
+    <section id="login">
+      <h3>ورود مدیر</h3>
+      <input id="email" type="email" placeholder="ایمیل مدیر">
+      <input id="password" type="password" placeholder="رمز عبور">
+      <button id="loginBtn">ورود به پنل</button>
+      <p id="loginMessage"></p>
+    </section>
+
+    <section id="panel" hidden>
+      <button id="logoutBtn">خروج از حساب</button>
+      <h3>سفارش‌های مشتریان</h3>
+      <button id="refreshBtn">به‌روزرسانی سفارش‌ها</button>
+      <div id="orders">در حال دریافت سفارش‌ها...</div>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://dinbzmcgpdeckyoilovo.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_mS3LZfMebbBGmVGzxrrOXw_-zuGQzCQ';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const login = document.getElementById('login');
+    const panel = document.getElementById('panel');
+    const message = document.getElementById('loginMessage');
+    const orders = document.getElementById('orders');
+
+    async function showPanel() {
+      const { data: { user } } = await db.auth.getUser();
+
+      if (!user) {
+        login.hidden = false;
+        panel.hidden = true;
+        return;
+      }
+
+      if (user.id !== 'bf9931a8-fa88-43eb-abd7-fdce9a3a2e38') {
+        await db.auth.signOut();
+        message.textContent = 'این حساب اجازه ورود به پنل مدیریت را ندارد.';
+        return;
+      }
+
+      login.hidden = true;
+      panel.hidden = false;
+      await loadOrders();
+    }
+
+    document.getElementById('loginBtn').onclick = async () => {
+      message.textContent = 'در حال ورود...';
+
+      const { error } = await db.auth.signInWithPassword({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+      });
+
+      if (error) {
+        message.textContent = 'خطا در ورود: ' + error.message;
+        return;
+      }
+
+      await showPanel();
+    };
+
+    document.getElementById('logoutBtn').onclick = async () => {
+      await db.auth.signOut();
+      location.reload();
+    };
+
+    async function loadOrders() {
+      orders.textContent = 'در حال دریافت سفارش‌ها...';
+
+      const { data, error } = await db
+        .from('orders')
+        .select('id,created_at,customer_name,phone,address,product_name,status')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        orders.textContent = 'خطا در دریافت سفارش‌ها: ' + error.message;
+        return;
+      }
+
+      if (!data.length) {
+        orders.textContent = 'هنوز سفارشی ثبت نشده است.';
+        return;
+      }
+
+      orders.innerHTML = '';
+
+      data.forEach(order => {
+        const card = document.createElement('div');
+        card.className = 'order';
+
+        const title = document.createElement('h3');
+        title.textContent = 'سفارش شماره ' + order.id;
+
+        const details = document.createElement('p');
+        details.textContent =
+          'نام: ' + (order.customer_name || '-') +
+          ' | تلفن: ' + (order.phone || '-') +
+          ' | آدرس: ' + (order.address || '-') +
+          ' | درخواست: ' + (order.product_name || '-');
+
+        const date = document.createElement('p');
+        date.className = 'muted';
+        date.textContent = 'تاریخ: ' + new Date(order.created_at).toLocaleString('fa-IR');
+
+        const select = document.createElement('select');
+        ['new', 'در حال خرید', 'در حال ارسال', 'تحویل داده شد', 'لغو شد'].forEach(status => {
+          const option = document.createElement('option');
+          option.value = status;
+          option.textContent = status === 'new' ? 'جدید' : status;
+          select.appendChild(option);
+        });
+        select.value = order.status || 'new';
+
+        const save = document.createElement('button');
+        save.textContent = 'ذخیره وضعیت';
+
+        save.onclick = async () => {
+          save.disabled = true;
+          const { error } = await db.from('orders')
+            .update({ status: select.value })
+            .eq('id', order.id);
+
+          save.disabled = false;
+          if (error) {
+            alert('خطا در تغییر وضعیت: ' + error.message);
+          } else {
+            alert('وضعیت سفارش ذخیره شد.');
+          }
+        };
+
+        card.append(title, details, date, select, save);
+        orders.appendChild(card);
+      });
+    }
+
+    document.getElementById('refreshBtn').onclick = loadOrders;
+
+    showPanel();
+  </script>
+</body>
+</html>
