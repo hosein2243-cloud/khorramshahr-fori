@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خرمشهر فوری | سفارش آسان</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -37,6 +38,7 @@ main{max-width:520px;margin:-18px auto 25px;padding:0 16px}
   border-radius:20px;
   padding:22px;
   box-shadow:0 8px 28px #123c2b12;
+  margin-bottom:20px;
 }
 h2{font-size:20px;color:#087653;margin:0 0 8px}
 .intro{font-size:13px;color:#718078;line-height:2;margin:0 0 18px}
@@ -61,6 +63,7 @@ button{
   background:#087f5b;
   color:white;
   font:bold 16px Tahoma;
+  cursor:pointer;
 }
 button:disabled{opacity:.6}
 .note{
@@ -86,10 +89,22 @@ button:disabled{opacity:.6}
   box-shadow:0 3px 12px #123c2b08;
 }
 .feature span{display:block;font-size:23px}
+.result{
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  background:#f0f8f2;
+  line-height:2;
+  font-size:13px;
+}
 footer{text-align:center;color:#829087;font-size:12px;padding:12px}
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
 <header>
@@ -99,40 +114,70 @@ footer{text-align:center;color:#829087;font-size:12px;padding:12px}
 </header>
 
 <main>
-  <div class="features">
-    <div class="feature"><span>🛍️</span>تهیه کالا</div>
-    <div class="feature"><span>📍</span>تحویل در آدرس</div>
-    <div class="feature"><span>⚡</span>درخواست آسان</div>
-  </div>
 
-  <div class="card">
-    <h2>ثبت سفارش جدید</h2>
-    <p class="intro">مشخصاتت رو وارد کن و بگو چه چیزی نیاز داری.</p>
+<div class="features">
+  <div class="feature"><span>🛍️</span>تهیه کالا</div>
+  <div class="feature"><span>📍</span>تحویل در آدرس</div>
+  <div class="feature"><span>⚡</span>درخواست آسان</div>
+</div>
 
-    <form id="orderForm">
-      <label for="name">نام و نام خانوادگی</label>
-      <input id="name" placeholder="نام خودت را وارد کن" required>
+<div class="card">
+  <h2>ثبت سفارش جدید</h2>
+  <p class="intro">مشخصاتت رو وارد کن و بگو چه چیزی نیاز داری.</p>
 
-      <label for="phone">شماره موبایل</label>
-      <input id="phone" type="tel" inputmode="tel"
-        placeholder="شماره تماس" required>
+  <form id="orderForm">
 
-      <label for="address">آدرس تحویل</label>
-      <input id="address" placeholder="آدرس دقیق محل تحویل" required>
+    <label for="name">نام و نام خانوادگی</label>
+    <input id="name" placeholder="نام خودت را وارد کن" required>
 
-      <label for="details">چه چیزی نیاز داری؟</label>
-      <textarea id="details"
-        placeholder="نام کالا یا توضیحات درخواستت را بنویس..."
-        required></textarea>
+    <label for="phone">شماره موبایل</label>
+    <input id="phone" type="tel" inputmode="tel"
+    placeholder="09123456789" maxlength="11" required>
 
-      <button type="submit">🚀 ثبت درخواست سفارش</button>
-    </form>
+    <label for="address">آدرس تحویل</label>
+    <input id="address" placeholder="آدرس دقیق محل تحویل" required>
 
-    <p class="note">
-      پس از بررسی درخواست، هزینه کالا و خدمات به شما اعلام می‌شود.
-      خرید پس از تأیید و پرداخت انجام خواهد شد.
-    </p>
-  </div>
+    <label for="details">چه چیزی نیاز داری؟</label>
+    <textarea id="details"
+    placeholder="نام کالا یا توضیحات درخواستت را بنویس..."
+    required></textarea>
+
+    <button type="submit" id="submitButton">
+      🚀 ثبت درخواست سفارش
+    </button>
+  </form>
+
+  <p class="note">
+    پس از بررسی درخواست، هزینه کالا و خدمات به شما اعلام می‌شود.
+    خرید پس از تأیید و پرداخت انجام خواهد شد.
+  </p>
+
+  <div id="orderResult" class="result" hidden></div>
+</div>
+
+<div class="card">
+  <h2>📦 پیگیری سفارش</h2>
+  <p class="intro">شماره سفارش و شماره موبایلت رو وارد کن.</p>
+
+  <form id="trackForm">
+
+    <label for="trackId">شماره سفارش</label>
+    <input id="trackId" type="number"
+    placeholder="شماره سفارش" required>
+
+    <label for="trackPhone">شماره موبایل</label>
+    <input id="trackPhone" type="tel"
+    inputmode="tel" maxlength="11"
+    placeholder="شماره موبایل" required>
+
+    <button type="submit" id="trackButton">
+      پیگیری سفارش
+    </button>
+  </form>
+
+  <div id="trackResult" class="result" hidden></div>
+</div>
+
 </main>
 
 <footer>خرمشهر فوری ❤️</footer>
@@ -140,153 +185,163 @@ footer{text-align:center;color:#829087;font-size:12px;padding:12px}
 <script>
 const SUPABASE_URL = 'https://dinbzmcgpdeckyoilovo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mS3LZfMebbBGmVGzxrrOXw_-zuGQzCQ';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-document.getElementById('orderForm').addEventListener('submit', async function(e) {
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showResult(element, message) {
+  element.hidden = false;
+  element.textContent = message;
+}
+
+function cleanPhone(value) {
+  return value.trim().replace(/\s+/g,'');
+}
+
+// ثبت سفارش
+document.getElementById('orderForm')
+.addEventListener('submit', async function(e) {
+
   e.preventDefault();
 
-  const button = this.querySelector('button');
+  const form = this;
+  const button = document.getElementById('submitButton');
+  const result = document.getElementById('orderResult');
+
+  const phone = cleanPhone(
+    document.getElementById('phone').value
+  );
+
+  if (!/^09\d{9}$/.test(phone)) {
+    showResult(result,'شماره موبایل باید ۱۱ رقم و با 09 شروع شود.');
+    return;
+  }
+
   button.disabled = true;
   button.textContent = 'در حال ثبت سفارش...';
 
   const order = {
-    customer_name: document.getElementById('name').value,
-    phone: document.getElementById('phone').value,
-    address: document.getElementById('address').value,
-    product_name: document.getElementById('details').value,
+    customer_name: document.getElementById('name').value.trim(),
+    phone: phone,
+    address: document.getElementById('address').value.trim(),
+    product_name: document.getElementById('details').value.trim(),
     status: 'new'
   };
 
-  const { error } = await supabaseClient.from('orders').insert([order]);
-
-  if (error) {
-    alert('خطای ثبت سفارش: ' + error.message);
-  } else {
-    alert('درخواست شما با موفقیت ثبت شد!');
-    this.reset();
-  }
-
-  button.disabled = false;
-  button.textContent = '🚀 ثبت درخواست سفارش';
-});
-</script>
-  
-<section style="max-width:500px;margin:30px auto;padding:20px;background:#f0f8f2;border-radius:16px;text-align:center;direction:rtl;">
-  <h2>📦 پیگیری سفارش</h2>
-  <p>شماره سفارش و شماره موبایلت رو وارد کن</p>
-
-  <input id="trackId" type="number" placeholder="شماره سفارش"
-    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
-
-  <input id="trackPhone" type="tel" placeholder="شماره موبایل"
-    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
-
-  <button id="trackButton" type="button"
-    style="padding:12px 25px;background:#16834a;color:white;border:0;border-radius:8px;">
-    پیگیری سفارش
-  </button>
-
-  <p id="trackResult" style="white-space:pre-line;margin-top:15px;"></p>
-</section>
-
-<script>
-document.getElementById('trackButton').addEventListener('click', async function () {
-  const id = document.getElementById('trackId').value.trim();
-  const phone = document.getElementById('trackPhone').value.trim();
-  const result = document.getElementById('trackResult');
-
-  if (!id || !phone) {
-    result.textContent = 'شماره سفارش و موبایل را وارد کن.';
-    return;
-  }
-
-  this.disabled = true;
-  result.textContent = 'در حال بررسی...';
-
   try {
-    const { data, error } = await supabaseClient.rpc('track_order', {
-      p_order_id: Number(id),
-      p_phone: phone
-    });
+
+    const { data, error } = await supabaseClient
+      .from('orders')
+      .insert([order])
+      .select('*');
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      result.textContent = 'سفارشی با این شماره و موبایل پیدا نشد.';
-    } else {
-      const order = data[0];
-      result.textContent =
-        'شماره سفارش: ' + order.order_id +
-        '\nشرح سفارش: ' + order.product_name +
-        '\nمبلغ: ' + (order.amount ?? 'هنوز مشخص نشده') +
-        '\nوضعیت: ' + order.status +
-        '\nتاریخ ثبت: ' + new Date(order.created_at).toLocaleString('fa-IR');
+      throw new Error('سفارش ثبت شد، اما شماره آن قابل دریافت نیست.');
     }
-  } catch (error) {
-    result.textContent = 'خطا در پیگیری: ' + error.message;
+
+    const savedOrder = data[0];
+
+    const orderNumber =
+      savedOrder.order_id ??
+      savedOrder.id ??
+      'برای پیگیری با پشتیبانی تماس بگیرید';
+
+    showResult(
+      result,
+      '✅ سفارش شما ثبت شد!\n' +
+      'شماره سفارش: ' + orderNumber +
+      '\nشماره موبایل: ' + phone +
+      '\nلطفاً شماره سفارش را نگه دارید.'
+    );
+
+    form.reset();
+
+  } catch(error) {
+
+    showResult(result,'خطا در ثبت سفارش: ' + error.message);
+
   } finally {
-    this.disabled = false;
+
+    button.disabled = false;
+    button.textContent = '🚀 ثبت درخواست سفارش';
+
   }
 });
-</script>
 
-<section style="max-width:500px;margin:30px auto;padding:20px;background:#f0f8f2;border-radius:16px;text-align:center;direction:rtl;">
-  <h2>📦 پیگیری سفارش</h2>
-  <p>شماره سفارش و شماره موبایلت رو وارد کن</p>
+// پیگیری سفارش
+document.getElementById('trackForm')
+.addEventListener('submit', async function(e) {
 
-  <input id="trackId" type="number" placeholder="شماره سفارش"
-    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
+  e.preventDefault();
 
-  <input id="trackPhone" type="tel" placeholder="شماره موبایل"
-    style="width:90%;padding:12px;margin:7px;border:1px solid #ccc;border-radius:8px;">
-
-  <button id="trackButton" type="button"
-    style="padding:12px 25px;background:#16834a;color:white;border:0;border-radius:8px;">
-    پیگیری سفارش
-  </button>
-
-  <p id="trackResult" style="white-space:pre-line;margin-top:15px;"></p>
-</section>
-
-<script>
-document.getElementById('trackButton').addEventListener('click', async function () {
-  const id = document.getElementById('trackId').value.trim();
-  const phone = document.getElementById('trackPhone').value.trim();
+  const button = document.getElementById('trackButton');
   const result = document.getElementById('trackResult');
 
-  if (!id || !phone) {
-    result.textContent = 'شماره سفارش و موبایل را وارد کن.';
+  const id = document.getElementById('trackId').value.trim();
+  const phone = cleanPhone(
+    document.getElementById('trackPhone').value
+  );
+
+  if (!id || !/^\d+$/.test(id) || !/^09\d{9}$/.test(phone)) {
+    showResult(result,'شماره سفارش یا موبایل صحیح نیست.');
     return;
   }
 
-  this.disabled = true;
-  result.textContent = 'در حال بررسی...';
+  button.disabled = true;
+  button.textContent = 'در حال بررسی...';
 
   try {
-    const { data, error } = await supabaseClient.rpc('track_order', {
-      p_order_id: Number(id),
-      p_phone: phone
-    });
+
+    const { data, error } = await supabaseClient.rpc(
+      'track_order',
+      {
+        p_order_id: Number(id),
+        p_phone: phone
+      }
+    );
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      result.textContent = 'سفارشی با این شماره و موبایل پیدا نشد.';
+
+      showResult(result,'سفارشی با این شماره و موبایل پیدا نشد.');
+
     } else {
+
       const order = data[0];
-      result.textContent =
-        'شماره سفارش: ' + order.order_id +
+
+      showResult(
+        result,
+        '✅ سفارش پیدا شد!' +
+        '\nشماره سفارش: ' + order.order_id +
         '\nشرح سفارش: ' + order.product_name +
         '\nمبلغ: ' + (order.amount ?? 'هنوز مشخص نشده') +
         '\nوضعیت: ' + order.status +
-        '\nتاریخ ثبت: ' + new Date(order.created_at).toLocaleString('fa-IR');
+        '\nتاریخ ثبت: ' +
+        (order.created_at
+          ? new Date(order.created_at).toLocaleString('fa-IR')
+          : 'نامشخص')
+      );
+
     }
-  } catch (error) {
-    result.textContent = 'خطا در پیگیری: ' + error.message;
+
+  } catch(error) {
+
+    showResult(result,'خطا در پیگیری: ' + error.message);
+
   } finally {
-    this.disabled = false;
+
+    button.disabled = false;
+    button.textContent = 'پیگیری سفارش';
+
   }
+
 });
 </script>
+
 </body>
 </html>
