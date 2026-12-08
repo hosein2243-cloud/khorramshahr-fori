@@ -1,12 +1,13 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "name": "خرمشهر فوری",
+  "short_name": "خرمشهر فوری",
+  "description": "سفارش و خرید فوری انواع کالا در خرمشهر با تحویل سریع در محل",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/khorramshahr-fori/",
+  "scope": "/khorramshahr-fori/",
   "display": "standalone",
-  "name": "hosein2243-cloud.github",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "hosein2243-cloud.github",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "description": "سفارش و خرید فوری انواع کالا در خرمشهر با تحویل سریع در محل\nStart URL:"
+  "orientation": "portrait",
+  "background_color": "#f3f7f5",
+  "theme_color": "#075b46"
 }
