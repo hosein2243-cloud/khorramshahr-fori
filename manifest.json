@@ -1,4 +1,5 @@
 {
+  "id": "/khorramshahr-fori/",
   "name": "خرمشهر فوری",
   "short_name": "خرمشهر فوری",
   "description": "سفارش و خرید فوری انواع کالا در خرمشهر با تحویل سریع در محل",
@@ -9,5 +10,12 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f3f7f5",
-  "theme_color": "#075b46"
+  "theme_color": "#075b46",
+  "icons": [
+    {
+      "src": "AppStore-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
 }
