@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>خرمشهر فوری | سفارش آسان</title>
+<meta name="description" content="سفارش و خرید فوری انواع کالا در خرمشهر با تحویل سریع در محل">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#075b46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خرمشهر فوری">
 
 <style>
 *{box-sizing:border-box}
@@ -145,8 +153,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:12px}
     <input id="trackId" type="number" placeholder="شماره سفارش">
     <input id="trackPhone" type="tel" placeholder="شماره موبایل">
 
-    <button id="trackButton" type="button"
-      style="background:#16834a;">
+    <button id="trackButton" type="button" style="background:#16834a;">
       پیگیری سفارش
     </button>
 
@@ -243,6 +250,19 @@ document.getElementById('trackButton').addEventListener('click', async function(
     this.disabled = false;
   }
 });
+
+// فعال‌سازی Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker فعال شد:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log('خطا در فعال‌سازی Service Worker:', error);
+      });
+  });
+}
 </script>
 
 </body>
