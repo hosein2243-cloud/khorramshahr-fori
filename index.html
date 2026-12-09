@@ -157,7 +157,7 @@ footer strong{color:var(--gold2)}
 </section>
 
 <section id="adminPanel" class="admin-panel hidden">
-  <div class="admin-head"><h2>پنل مدیریت خرمشهر فوری</h2><button id="logoutButton" class="btn-outline" type="button">خروج از حساب</button></div>
+  <div class="admin-head"><h2>پنل مدیریت خرمشهر فوری</h2><div class="order-actions"><button id="enableNotificationsButton" class="btn-outline" type="button">🔔 فعال‌سازی اعلان سفارش</button><button id="logoutButton" class="btn-outline" type="button">خروج از حساب</button></div></div><p class="hint" id="notificationStatus">برای دریافت خبر سفارش جدید، اعلان را فعال کن.</p>
   <div class="stats">
     <div class="stat"><strong id="totalOrders">۰</strong><span>کل سفارش‌ها</span></div>
     <div class="stat"><strong id="activeOrders">۰</strong><span>در جریان</span></div>
@@ -253,16 +253,80 @@ $('loginButton').addEventListener('click',async function(){
   hideMessage('loginMessage'); const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
   if(!email||!password){showMessage('loginMessage','ایمیل و رمز عبور را وارد کن.','error');return;}
   this.disabled=true;this.textContent='در حال ورود...';
-  try { const {error}=await supabaseClient.auth.signInWithPassword({email,password}); if(error) throw error; const {data}=await supabaseClient.auth.getUser(); if(!data.user||data.user.id!==ADMIN_ID){await supabaseClient.auth.signOut();throw new Error('این حساب اجازه ورود به مدیریت را ندارد.');} $('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');await loadAdminOrders(); }
+  try { const {error}=await supabaseClient.auth.signInWithPassword({email,password}); if(error) throw error; const {data}=await supabaseClient.auth.getUser(); if(!data.user||data.user.id!==ADMIN_ID){await supabaseClient.auth.signOut();throw new Error('این حساب اجازه ورود به مدیریت را ندارد.');} $('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');await loadAdminOrders();if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') await startOrderNotifications(false); }
   catch(error){showMessage('loginMessage','ورود انجام نشد: '+(error.message||'خطای نامشخص'),'error');}
   finally{this.disabled=false;this.textContent='ورود به پنل مدیریت';}
 });
 $('refreshButton').addEventListener('click',loadAdminOrders);
-$('logoutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();$('adminPanel').classList.add('hidden');$('loginArea').classList.remove('hidden');$('adminPassword').value='';});
-supabaseClient.auth.getSession().then(({data})=>{if(data.session) supabaseClient.auth.getUser().then(({data:userData})=>{if(userData.user&&userData.user.id===ADMIN_ID){$('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');loadAdminOrders();}});});
+$('logoutButton').addEventListener('click',async()=>{stopOrderNotifications();await supabaseClient.auth.signOut();$('adminPanel').classList.add('hidden');$('loginArea').classList.remove('hidden');$('adminPassword').value='';});
+
+/* اعلان سفارش جدید: پایش دوره‌ای هنگام باز بودن اپ و ورود مدیر */
+let orderNotificationTimer = null;
+let lastSeenOrderId = 0;
+let serviceWorkerRegistration = null;
+
+async function getLatestOrderId() {
+  const {data,error}=await supabaseClient.from('orders').select('id').order('id',{ascending:false}).limit(1).maybeSingle();
+  if(error) throw error;
+  return Number(data?.id || 0);
+}
+async function pollNewOrders() {
+  if(!supabaseClient.auth.getSession) return;
+  const {data:sessionData}=await supabaseClient.auth.getSession();
+  if(!sessionData.session) return;
+  const {data:userData}=await supabaseClient.auth.getUser();
+  if(!userData.user || userData.user.id!==ADMIN_ID) return;
+  const {data,error}=await supabaseClient.from('orders').select('id,customer_name,product_name').gt('id',lastSeenOrderId).order('id',{ascending:true}).limit(20);
+  if(error) { console.warn('Order notification check:',error.message); return; }
+  for(const order of (data||[])) {
+    const title='سفارش جدید خرمشهر فوری';
+    const body='سفارش شماره '+order.id+' از '+(order.customer_name||'مشتری')+' ثبت شد: '+(order.product_name||'');
+    if('Notification' in window && Notification.permission==='granted') {
+      if(serviceWorkerRegistration?.showNotification) {
+        serviceWorkerRegistration.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:'khf-order-'+order.id,data:{url:'./#adminPanel'}});
+      } else {
+        new Notification(title,{body,tag:'khf-order-'+order.id});
+      }
+    }
+    lastSeenOrderId=Math.max(lastSeenOrderId,Number(order.id)||0);
+  }
+}
+function stopOrderNotifications() {
+  if(orderNotificationTimer) clearInterval(orderNotificationTimer);
+  orderNotificationTimer=null;
+}
+async function startOrderNotifications(isUserAction) {
+  if(!('Notification' in window)) {
+    $('notificationStatus').textContent='این مرورگر از اعلان پشتیبانی نمی‌کند.';
+    return;
+  }
+  let permission=Notification.permission;
+  if(permission==='default' && isUserAction) permission=await Notification.requestPermission();
+  if(permission!=='granted') {
+    $('notificationStatus').textContent='اجازه اعلان داده نشد. از تنظیمات سایت، اعلان‌ها را مجاز کن.';
+    return;
+  }
+  try {
+    lastSeenOrderId=await getLatestOrderId();
+    stopOrderNotifications();
+    await pollNewOrders();
+    orderNotificationTimer=setInterval(pollNewOrders,30000);
+    localStorage.setItem('khf_order_notifications','1');
+    $('notificationStatus').textContent='اعلان سفارش فعال است؛ تا وقتی اپ باز باشد، سفارش‌های جدید را خبر می‌دهم.';
+    $('enableNotificationsButton').textContent='✓ اعلان سفارش فعال است';
+  } catch(error) {
+    $('notificationStatus').textContent='فعال‌سازی اعلان انجام نشد: '+(error.message||'خطای نامشخص');
+  }
+}
+$('enableNotificationsButton').addEventListener('click',()=>startOrderNotifications(true));
+
+$('loginButton').addEventListener('click',async function(){
+  /* listener اصلی ورود پایین‌تر اجرا می‌شود؛ شروع اعلان پس از ورود در همان listener انجام می‌شود */
+});
+supabaseClient.auth.getSession().then(({data})=>{if(data.session) supabaseClient.auth.getUser().then(({data:userData})=>{if(userData.user&&userData.user.id===ADMIN_ID){$('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');loadAdminOrders().then(()=>{if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') startOrderNotifications(false);});}});});
 
 /* ثبت سرویس‌ورکر برای نسخه وب‌اپ */
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').catch(error=>console.log('Service Worker:',error)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').then(reg=>{serviceWorkerRegistration=reg;}).catch(error=>console.log('Service Worker:',error)));}
 </script>
 </body>
 </html>
