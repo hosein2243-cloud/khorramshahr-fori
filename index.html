@@ -320,9 +320,6 @@ async function startOrderNotifications(isUserAction) {
 }
 $('enableNotificationsButton').addEventListener('click',()=>startOrderNotifications(true));
 
-$('loginButton').addEventListener('click',async function(){
-  /* listener اصلی ورود پایین‌تر اجرا می‌شود؛ شروع اعلان پس از ورود در همان listener انجام می‌شود */
-});
 supabaseClient.auth.getSession().then(({data})=>{if(data.session) supabaseClient.auth.getUser().then(({data:userData})=>{if(userData.user&&userData.user.id===ADMIN_ID){$('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');loadAdminOrders().then(()=>{if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') startOrderNotifications(false);});}});});
 
 /* ثبت سرویس‌ورکر برای نسخه وب‌اپ */
