@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <style>
 :root{--bg:#071b16;--surface:#0d2b22;--surface2:#12372b;--green:#0b8b65;--mint:#31c495;--gold:#d8b66d;--gold2:#f3dda5;--text:#f7fbf8;--muted:#a9bdb3;--line:rgba(216,182,109,.22);--shadow:0 18px 48px #0004}
 *{box-sizing:border-box}
@@ -123,7 +123,7 @@ footer strong{color:var(--gold2)}
 <section class="section" id="order">
   <div class="section-head"><div class="section-icon">✚</div><h2>ثبت سفارش جدید</h2></div>
   <p class="hint">مشخصاتت رو وارد کن؛ بعد از بررسی، هزینه کالا و خدمات بهت اعلام می‌شه.</p>
-  <form id="orderForm">
+  <form id="orderForm" onsubmit="return false;">
     <div class="grid">
       <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" maxlength="100" placeholder="مثلاً علی محمدی" autocomplete="name" required></div>
       <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" maxlength="15" placeholder="09123456789" autocomplete="tel" required></div>
@@ -172,6 +172,13 @@ footer strong{color:var(--gold2)}
 </main>
 
 <script>
+// اگر کتابخانه Supabase بارگذاری نشود، فرم نباید صفحه را دوباره بارگذاری کند.
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  const message = document.getElementById('orderMessage');
+  if (message) { message.textContent = 'ارتباط با سرویس ثبت سفارش برقرار نشد. اینترنت را بررسی کن و صفحه را دوباره باز کن.'; message.className = 'message show error'; }
+  const submit = document.getElementById('submitOrder');
+  if (submit) submit.disabled = true;
+} else {
 const SUPABASE_URL = 'https://dinbzmcgpdeckyoilovo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mS3LZfMebbBGmVGzxrrOXw_-zuGQzCQ';
 const ADMIN_ID = 'bf9931a8-fa88-43eb-abd7-fdce9a3a2e38';
@@ -325,6 +332,7 @@ supabaseClient.auth.getSession().then(({data})=>{if(data.session) supabaseClient
 
 /* ثبت سرویس‌ورکر برای نسخه وب‌اپ */
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').then(reg=>{serviceWorkerRegistration=reg;}).catch(error=>console.log('Service Worker:',error)));}
+}
 </script>
 </body>
 </html>
