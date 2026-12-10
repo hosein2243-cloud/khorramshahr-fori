@@ -194,7 +194,12 @@ function formatDate(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString('fa-IR');
 }
+function normalizeStatus(status) {
+  const aliases = {'جدید':'new','سفارش جدید':'new','در حال خرید':'buying','در حال ارسال':'ready_to_deliver','آماده ارسال':'ready_to_deliver','تحویل داده شد':'delivered','تحویل شد':'delivered'};
+  return aliases[status] || status || 'new';
+}
 function statusLabel(status) {
+  status = normalizeStatus(status);
   return ({new:'سفارش جدید',buying:'در حال خرید',ready_to_deliver:'آماده ارسال',delivered:'تحویل داده شد'})[status] || status || 'نامشخص';
 }
 function safeText(value) { return String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
@@ -225,7 +230,7 @@ $('trackButton').addEventListener('click', async function() {
     const {data,error}=await supabaseClient.rpc('track_order',{p_order_id:orderId,p_phone:phone});
     if(error) throw error;
     if(!data || data.length===0) { showMessage('trackMessage','سفارشی با این شماره و موبایل پیدا نشد.','error'); return; }
-    const order=data[0], status=order.status||'new';
+    const order=data[0], status=normalizeStatus(order.status||'new');
     const steps=[['new','ثبت سفارش'],['buying','در حال خرید'],['ready_to_deliver','آماده ارسال'],['delivered','تحویل شد']];
     const activeIndex=Math.max(0,steps.findIndex(s=>s[0]===status));
     const progress=steps.map((s,i)=>'<div class="step '+(i<=activeIndex?'done':'')+'"><div class="dot">'+(i+1)+'</div>'+s[1]+'</div>').join('');
