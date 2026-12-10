@@ -92,7 +92,7 @@
 
       const { data, error } = await db
         .from('orders')
-        .select('id,created_at,customer_name,phone,address,product_name,status')
+        .select('id,created_at,customer_name,phone,address,product_name,status,latitude,longitude')
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -120,6 +120,22 @@
           ' | تلفن: ' + (order.phone || '-') +
           ' | آدرس: ' + (order.address || '-') +
           ' | درخواست: ' + (order.product_name || '-');
+
+        let locationLink = null;
+        const lat = Number(order.latitude);
+        const lng = Number(order.longitude);
+        if (order.latitude !== null && order.latitude !== undefined &&
+            order.longitude !== null && order.longitude !== undefined &&
+            Number.isFinite(lat) && Number.isFinite(lng) &&
+            Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+          locationLink = document.createElement('p');
+          const mapLink = document.createElement('a');
+          mapLink.href = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+          mapLink.target = '_blank';
+          mapLink.rel = 'noopener';
+          mapLink.textContent = 'نمایش روی نقشه';
+          locationLink.appendChild(mapLink);
+        }
 
         const date = document.createElement('p');
         date.className = 'muted';
@@ -154,7 +170,9 @@
           }
         };
 
-        card.append(title, details, date, select, save);
+        card.append(title, details);
+        if (locationLink) card.appendChild(locationLink);
+        card.append(date, select, save);
         orders.appendChild(card);
       });
     }
