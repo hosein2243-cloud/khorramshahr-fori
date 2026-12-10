@@ -126,13 +126,15 @@
         date.textContent = 'تاریخ: ' + new Date(order.created_at).toLocaleString('fa-IR');
 
         const select = document.createElement('select');
-        ['new', 'در حال خرید', 'در حال ارسال', 'تحویل داده شد', 'لغو شد'].forEach(status => {
+        const statusOptions = [['new','سفارش جدید'],['buying','در حال خرید'],['ready_to_deliver','آماده ارسال'],['delivered','تحویل داده شد']];
+        statusOptions.forEach(([value,label]) => {
           const option = document.createElement('option');
-          option.value = status;
-          option.textContent = status === 'new' ? 'جدید' : status;
+          option.value = value;
+          option.textContent = label;
           select.appendChild(option);
         });
-        select.value = order.status || 'new';
+        const legacyStatus = {'جدید':'new','سفارش جدید':'new','در حال خرید':'buying','در حال ارسال':'ready_to_deliver','آماده ارسال':'ready_to_deliver','تحویل داده شد':'delivered','تحویل شد':'delivered'};
+        select.value = legacyStatus[order.status] || order.status || 'new';
 
         const save = document.createElement('button');
         save.textContent = 'ذخیره وضعیت';
@@ -148,6 +150,7 @@
             alert('خطا در تغییر وضعیت: ' + error.message);
           } else {
             alert('وضعیت سفارش ذخیره شد.');
+            await loadOrders();
           }
         };
 
