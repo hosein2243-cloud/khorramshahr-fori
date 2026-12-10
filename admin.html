@@ -7,13 +7,24 @@
   <title>پنل مدیریت خرمشهر فوری</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: Tahoma, sans-serif; background:#f2f4f7; margin:0; padding:18px; }
-    .box { max-width:750px; margin:20px auto; background:white; padding:20px; border-radius:14px; }
-    input,button,select { box-sizing:border-box; width:100%; padding:13px; margin:8px 0; border:1px solid #ccc; border-radius:8px; font-size:15px; }
-    button { background:#087e62; color:white; border:0; cursor:pointer; }
-    .order { border:1px solid #ddd; border-radius:10px; padding:14px; margin:12px 0; }
-    .muted { color:#666; font-size:13px; }
+    * { box-sizing:border-box; }
+    body { font-family:Tahoma,sans-serif; background:linear-gradient(145deg,#eaf4f0,#f4f7f6 48%,#e8efed); color:#18352e; margin:0; padding:18px; min-height:100vh; }
+    .box { max-width:780px; margin:22px auto; background:#fff; padding:22px; border:1px solid #e2ece8; border-radius:22px; box-shadow:0 14px 40px rgba(16,64,49,.09); }
+    h2 { margin:0 0 20px; padding:18px; color:#fff; border-radius:16px; background:linear-gradient(120deg,#073d31,#087e62); font-size:21px; }
+    h3 { color:#174b3d; }
+    input,button,select { box-sizing:border-box; width:100%; padding:13px 14px; margin:8px 0; border:1px solid #d6e2dd; border-radius:12px; font-size:15px; font-family:inherit; }
+    input,select { background:#fbfdfc; color:#18352e; }
+    button { background:#087e62; color:white; border:0; cursor:pointer; font-weight:700; box-shadow:0 5px 12px rgba(8,126,98,.13); transition:transform .15s,filter .15s; }
+    button:active { transform:scale(.99); }
+    #logoutBtn { background:#edf4f1; color:#245447; box-shadow:none; border:1px solid #dce9e3; }
+    .order { border:1px solid #e0ebe6; border-radius:17px; padding:16px; margin:14px 0; background:linear-gradient(160deg,#fff,#fbfdfc); box-shadow:0 5px 16px rgba(20,60,47,.045); }
+    .order h3 { margin:0 0 10px; }
+    .order p { line-height:1.9; margin:8px 0; overflow-wrap:anywhere; }
+    .muted { color:#71847d; font-size:12px; }
+    .map-action { display:inline-flex; align-items:center; gap:7px; margin:7px 0 10px; padding:11px 16px; border-radius:12px; background:#e8f5ef; color:#087e62; text-decoration:none; font-weight:700; border:1px solid #cce8da; }
+    .map-action:before { content:"📍"; }
     [hidden] { display:none !important; }
+    @media(max-width:520px) { body{padding:10px}.box{margin:8px auto;padding:15px;border-radius:17px}h2{font-size:18px;padding:15px} }
   </style>
 </head>
 <body>
@@ -130,10 +141,11 @@
             Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
           locationLink = document.createElement('p');
           const mapLink = document.createElement('a');
-          mapLink.href = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+          mapLink.href = 'https://nshn.ir/?destination=' + encodeURIComponent(lat + ',' + lng);
           mapLink.target = '_blank';
           mapLink.rel = 'noopener';
-          mapLink.textContent = 'نمایش روی نقشه';
+          mapLink.className = 'map-action';
+          mapLink.textContent = 'مسیریابی با نشان';
           locationLink.appendChild(mapLink);
         }
 
