@@ -1,0 +1,28 @@
+{
+  "id": "/khorramshahr-fori/admin/",
+  "name": "خرمشهر فوری | پنل مدیریت",
+  "short_name": "پنل مدیریت",
+  "description": "پنل مدیریت سفارش‌های خرمشهر فوری",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/khorramshahr-fori/admin/",
+  "scope": "/khorramshahr-fori/admin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f7f5",
+  "theme_color": "#075b46",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
