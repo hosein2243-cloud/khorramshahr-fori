@@ -12,7 +12,7 @@
 <canvas id="game"></canvas>
 <div id="top"><div class="panel"><div id="title">رانندگی آزاد در خرمشهر</div><div id="area">خیابان‌های شهر · رانندگی آزاد</div></div><div class="panel"><div id="speed">۰</div><div style="text-align:center">کیلومتر بر ساعت</div></div></div>
 <button id="reset">شروع دوباره</button><div id="hint">گاز را نگه دار؛ با دکمه‌ها فرمان بده</div>
-<div id="controls"><div class="cluster"><button class="ctrl" id="left">‹</button><button class="ctrl" id="right">›</button></div><div class="cluster"><button class="ctrl pedal" id="brake">ترمز</button><button class="ctrl pedal" id="gas">گاز</button></div></div>
+<div id="controls"><div class="cluster"><button class="ctrl" id="left">‹</button><button class="ctrl" id="right">›</button></div><div class="cluster"><button class="ctrl pedal" id="gas">گاز</button><button class="ctrl pedal" id="brake">ترمز</button></div></div>
 <div id="start"><div class="card"><h1>رانندگی آزاد در خرمشهر</h1><p>سمند مشکی XU7 آماده حرکته!<br>نمای پشت ماشین · کنترل لمسی<br><small>این نسخه نمونهٔ اولیهٔ قابل‌بازی است؛ نقشه و ساختمان‌های واقعی شهر در مرحلهٔ بعد بازسازی می‌شوند.</small></p><button id="go">بزن بریم!</button></div></div>
 <script>
 const c=document.getElementById('game'),x=c.getContext('2d');let W,H,D=1,speed=0,steer=0,roadShift=0,started=false,gas=false,brake=false,L=false,R=false,last=0,dist=0;
