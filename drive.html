@@ -31,6 +31,26 @@ function draw(){
  let carX=W/2+steer*W*.32;
  let sky=x.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#76b5cc');sky.addColorStop(1,'#d6d6bd');x.fillStyle=sky;x.fillRect(0,0,W,hz);
  for(let i=0;i<16;i++){let bx=((i*91-roadShift*.13)%(W+100)+W+100)%(W+100)-35,bh=25+(i*29%65),bw=38+(i*17%38);x.fillStyle=['#b7aa8e','#c8bca1','#899b91','#d0c6ad'][i%4];x.fillRect(bx,hz-bh,bw,bh);x.fillStyle='#60716a';for(let a=bx+7;a<bx+bw-5;a+=13)for(let b=hz-bh+8;b<hz-5;b+=15)x.fillRect(a,b,5,7)}
+ // Khorramshahr-inspired landmarks that change as the drive progresses.
+ if(zone===0 || zone===1 || zone===4){
+   x.fillStyle='#397f88';x.fillRect(0,hz-27,W,27);
+   x.fillStyle='#6e9b91';x.fillRect(0,hz-29,W,3);
+   for(let k=0;k<8;k++){x.strokeStyle='#a9d2c7';x.lineWidth=1;x.beginPath();x.moveTo(k*W/7,hz-17+(k%2)*4);x.lineTo(k*W/7+22,hz-17+(k%2)*4);x.stroke()}
+ }
+ if(zone===1 || zone===4){
+   let by=hz-38;
+   x.fillStyle='#777d78';x.fillRect(W*.08,by,W*.84,5);
+   x.fillStyle='#5b625f';
+   for(let k=0;k<5;k++){let bx=W*(.13+k*.18);x.fillRect(bx,by-31,7,31);x.beginPath();x.moveTo(bx+3,by-30);x.lineTo(bx+W*.075,by);x.lineTo(bx+W*.08,by);x.lineTo(bx+5,by-30);x.fill()}
+   x.fillStyle='#c4c4ad';x.fillRect(W*.08,by-4,W*.84,3);
+ }
+ if(zone===3){
+   x.fillStyle='#9b7047';x.fillRect(W*.07,hz-54,W*.22,31);
+   x.fillStyle='#f1d8a6';x.fillRect(W*.085,hz-48,W*.19,19);
+   x.fillStyle='#563d2c';x.font='bold 10px Tahoma';x.textAlign='center';x.fillText('بازار صفا',W*.18,hz-35);
+   x.fillStyle='#9b7047';x.fillRect(W*.71,hz-49,W*.22,26);
+   x.fillStyle='#e8d1a3';x.fillRect(W*.725,hz-44,W*.19,16);
+ }
  x.fillStyle='#9a9a80';x.fillRect(0,hz,W,H-hz);
  // Road stays fixed in the world; steering moves the car across its lanes.
  poly([[roadCenter-topW/2,hz],[roadCenter+topW/2,hz],[W*.96,H],[W*.04,H]],'#424746');
