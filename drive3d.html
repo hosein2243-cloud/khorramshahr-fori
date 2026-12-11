@@ -31,15 +31,53 @@ const road=new THREE.Mesh(new THREE.PlaneGeometry(15,360),asphalt);road.rotation
 for(const x of [-7.35,7.35]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,360),lineMat);edge.position.set(x,.005,-125);scene.add(edge)}
 const dashes=[];for(let z=12;z>-350;z-=12){const d=new THREE.Mesh(new THREE.BoxGeometry(.16,.025,5.5),lineMat);d.position.set(0,.015,z);scene.add(d);dashes.push(d)}
 function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function makeCar(){const g=new THREE.Group();const black=new THREE.MeshStandardMaterial({color:0x111619,roughness:.28,metalness:.62});const glass=new THREE.MeshStandardMaterial({color:0x233c49,roughness:.18,metalness:.25});const tire=mat(0x111315,.96);const chrome=mat(0xb9c0c1,.25,.8);const red=mat(0xb51620,.3);
-box(g,2.05,.55,4.25,black,0,.78,0);box(g,1.83,.72,2.25,black,0,1.35,-.35);
-const roof=box(g,1.68,.12,1.85,black,0,1.76,-.36);
-box(g,1.65,.48,1.72,glass,0,1.39,-.38);
-box(g,1.96,.17,.12,chrome,0,.65,-2.13);box(g,1.9,.16,.12,chrome,0,.65,2.13);
-for(const side of [-1,1]){for(const z of [-1.38,1.38]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.23,20),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(side*1.03,.48,z);wheel.castShadow=true;g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.245,16),chrome);hub.rotation.z=Math.PI/2;hub.position.set(side*1.04,.48,z);g.add(hub)}box(g,.12,.23,.35,red,side*.88,.87,-2.08)}
-box(g,1.5,.07,.12,mat(0xd9d9d2,.3),0,.92,2.14);
-const plate=box(g,.62,.22,.035,mat(0xe8e3d4),0,.69,2.18);
-return g}
+function makeCar(){
+const g=new THREE.Group();
+const black=new THREE.MeshStandardMaterial({color:0x101416,roughness:.24,metalness:.72});
+const glass=new THREE.MeshStandardMaterial({color:0x172d38,roughness:.16,metalness:.28});
+const tire=mat(0x101214,.96),chrome=mat(0xc2c8c8,.22,.82),red=mat(0xa90e18,.28),head=mat(0xfff0c9,.22);
+const amber=mat(0xffa52b,.3);
+/* Low, long four-door sedan silhouette */
+box(g,2.02,.48,4.35,black,0,.72,0);
+box(g,1.98,.22,1.12,black,0,.99,-1.55); // sloping hood
+box(g,1.96,.22,.88,black,0,.98,1.62); // trunk
+box(g,1.82,.72,2.18,black,0,1.27,-.28);
+box(g,1.72,.12,1.62,black,0,1.69,-.30); // roof
+// front and rear glass
+const frontGlass=box(g,1.67,.56,.045,glass,0,1.43,-1.30);frontGlass.rotation.x=-.22;
+const rearGlass=box(g,1.62,.48,.045,glass,0,1.40,.83);rearGlass.rotation.x=.28;
+// side windows, pillars and door details
+for(const side of [-1,1]){
+  box(g,.045,.54,1.63,glass,side*.916,1.39,-.28);
+  for(const z of [-1.08,-.28,.56])box(g,.055,.61,.075,black,side*.94,1.39,z);
+  box(g,.075,.16,.38,black,side*.99,1.12,-.05); // mirror
+  box(g,.025,.035,.48,chrome,side*1.015,.86,-.05);
+  box(g,.025,.035,.48,chrome,side*1.015,.86,.82);
+  for(const z of [-1.38,1.38]){
+    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.24,24),tire);
+    wheel.rotation.z=Math.PI/2;wheel.position.set(side*1.025,.46,z);wheel.castShadow=true;g.add(wheel);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.255,20),chrome);
+    rim.rotation.z=Math.PI/2;rim.position.set(side*1.03,.46,z);g.add(rim);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.26,16),mat(0x555e60,.25,.8));
+    hub.rotation.z=Math.PI/2;hub.position.set(side*1.04,.46,z);g.add(hub);
+  }
+  box(g,.035,.22,.32,red,side*.91,.86,2.08);
+  box(g,.035,.19,.28,amber,side*.91,.86,-2.08);
+}
+// recognizable front fascia, headlights and rear lamps
+box(g,1.12,.22,.055,mat(0x171d20,.35,.45),0,.76,-2.205);
+box(g,.72,.11,.035,chrome,0,.77,-2.24);
+for(const side of [-1,1]){
+  box(g,.42,.22,.08,head,side*.72,.91,-2.19);
+  box(g,.44,.19,.07,red,side*.72,.91,2.18);
+  box(g,.26,.09,.075,mat(0xf3eee0,.25),side*.72,.68,2.19);
+}
+box(g,1.7,.08,.09,chrome,0,.63,-2.20);
+box(g,1.7,.08,.09,chrome,0,.63,2.20);
+box(g,.64,.20,.045,mat(0xe9e5d8),0,.72,2.245);
+box(g,.58,.17,.04,mat(0xe9e5d8),0,.72,-2.245);
+return g
+}
 const car=makeCar();car.position.set(0,0,0);scene.add(car);
 const buildings=[];const palms=[];const streetlights=[];
 function makeBuilding(side,z,index){const group=new THREE.Group();const w=4+Math.random()*3,h=4+Math.random()*5,d=4+Math.random()*3;const colors=[0xc9b99b,0xb9a88c,0xd0c5ad,0xaaa998,0xc6ae8c];const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(colors[index%colors.length]));body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;group.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.2,.22,d+.2),mat(0x75624c));roof.position.y=h+.08;group.add(roof);
