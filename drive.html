@@ -32,6 +32,40 @@ function draw(){
  let sky=x.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#76b5cc');sky.addColorStop(1,'#d6d6bd');x.fillStyle=sky;x.fillRect(0,0,W,hz);
  for(let i=0;i<16;i++){let bx=((i*91-roadShift*.13)%(W+100)+W+100)%(W+100)-35,bh=25+(i*29%65),bw=38+(i*17%38);x.fillStyle=['#b7aa8e','#c8bca1','#899b91','#d0c6ad'][i%4];x.fillRect(bx,hz-bh,bw,bh);x.fillStyle='#60716a';for(let a=bx+7;a<bx+bw-5;a+=13)for(let b=hz-bh+8;b<hz-5;b+=15)x.fillRect(a,b,5,7)}
  x.fillStyle='#9a9a80';x.fillRect(0,hz,W,H-hz);
+ // Moving roadside blocks: homes, shop fronts, palms and street lights.
+ for(let i=0;i<9;i++){
+   let yy=hz+((i*73+roadShift*1.15)%(H-hz+65));
+   let p=(yy-hz)/(H-hz), bh=18+p*72, bw=W*(.045+p*.055);
+   let leftX=2, rightX=W-bw-2, by=yy-bh;
+   let palette=zone===3?['#b88a58','#d1b17b','#98714e']:['#c7b99c','#b6a78b','#d1c4a5','#9eaa9c'];
+   for(let side=0;side<2;side++){
+     let bx=side?rightX:leftX, color=palette[(i+side)%palette.length];
+     x.fillStyle='#655b4d';x.fillRect(bx+2,by+bh-3,bw,bh*.12);
+     x.fillStyle=color;x.fillRect(bx,by,bw,bh);
+     x.fillStyle='#725c48';x.fillRect(bx-2,by-4,bw+4,5);
+     let cols=zone===3?3:2;
+     for(let w=0;w<cols;w++){
+       let wx=bx+5+w*(bw-13)/cols;
+       x.fillStyle=zone===3?'#493a2b':'#657d80';
+       x.fillRect(wx,by+bh*.28,Math.max(4,bw*.17),bh*.25);
+       x.fillStyle='#e4d6b6';x.fillRect(wx-1,by+bh*.26,Math.max(6,bw*.17+2),2);
+     }
+     if(zone!==3){
+       x.fillStyle='#3d5940';x.fillRect(bx+bw*.72,by+bh*.53,3,bh*.4);
+       x.fillStyle='#47734a';x.beginPath();x.arc(bx+bw*.74,by+bh*.48,Math.max(5,bh*.17),0,Math.PI*2);x.fill();
+     }else{
+       x.fillStyle='#8d3027';x.fillRect(bx,by-7,bw,5);
+     }
+   }
+   // lamp posts beside the road
+   if(i%2===0){
+     let lx=W*(.105+p*.015), ly=yy;
+     x.strokeStyle='#4b504b';x.lineWidth=1+p*2;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly-bh*.85);x.lineTo(lx+W*.025,ly-bh*.85);x.stroke();
+     x.fillStyle='#fff0b2';x.beginPath();x.arc(lx+W*.025,ly-bh*.85,2+p*2,0,Math.PI*2);x.fill();
+     x.strokeStyle='#4b504b';x.beginPath();x.moveTo(W-lx,ly);x.lineTo(W-lx,ly-bh*.85);x.lineTo(W-lx-W*.025,ly-bh*.85);x.stroke();
+     x.fillStyle='#fff0b2';x.beginPath();x.arc(W-lx-W*.025,ly-bh*.85,2+p*2,0,Math.PI*2);x.fill();
+   }
+ }
  // Khorramshahr-inspired landmarks that change as the drive progresses.
  if(zone===0 || zone===1 || zone===4){
    x.fillStyle='#397f88';x.fillRect(0,hz-27,W,27);
@@ -54,11 +88,11 @@ function draw(){
  }
 
  // Road stays fixed in the world; steering moves the car across its lanes.
- poly([[roadCenter-topW/2,hz],[roadCenter+topW/2,hz],[W*.96,H],[W*.04,H]],'#424746');
- poly([[roadCenter-topW/2-7,hz],[roadCenter-topW/2,hz],[W*.04,H],[0,H]],'#c8bea0');
- poly([[roadCenter+topW/2,hz],[roadCenter+topW/2+7,hz],[W,H],[W*.96,H]],'#c8bea0');
+ poly([[roadCenter-topW/2,hz],[roadCenter+topW/2,hz],[W*.90,H],[W*.10,H]],'#424746');
+ poly([[roadCenter-topW/2-7,hz],[roadCenter-topW/2,hz],[W*.10,H],[W*.075,H]],'#c8bea0');
+ poly([[roadCenter+topW/2,hz],[roadCenter+topW/2+7,hz],[W*.925,H],[W*.90,H]],'#c8bea0');
  x.strokeStyle='#e8dfb7';x.lineWidth=2;x.setLineDash([25,22]);x.lineDashOffset=-roadShift%47;x.beginPath();x.moveTo(roadCenter,hz);x.lineTo(roadCenter,H);x.stroke();x.setLineDash([]);
- for(let i=0;i<6;i++){let yy=hz+((i*85+roadShift*.8)%(H-hz));if(i%2===0){x.fillStyle='#4e493b';x.fillRect(W*.06,yy-17,4,18);x.fillRect(W*.94-4,yy-17,4,18)}}
+ for(let i=0;i<6;i++){let yy=hz+((i*85+roadShift*.8)%(H-hz));if(i%2===0){x.fillStyle='#4e493b';x.fillRect(W*.105,yy-17,4,18);x.fillRect(W*.895-4,yy-17,4,18)}}
  // Car body position responds directly to steering input.
  car(carX,H*.82,Math.max(.75,Math.min(1.05,W/390)));
  // Road-edge warning if the car drifts too far.
