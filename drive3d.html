@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071b24">
+<title>رانندگی آزاد در خرمشهر - آزمایش سه‌بعدی</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8eb8cb;color:#fff;font-family:Tahoma,Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}.panel{background:#071b24d9;border:1px solid #ffffff44;border-radius:13px;padding:8px 12px;box-shadow:0 4px 15px #0005;font-size:12px;line-height:1.8}#speed{font-size:23px;font-weight:bold;direction:ltr;text-align:center}
+#controls{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 16px;pointer-events:none}.cluster{display:flex;gap:10px;align-items:end;pointer-events:auto}.ctrl{width:66px;height:72px;border-radius:17px;border:2px solid #ffffffb0;background:#102b35e8;color:white;font-size:15px;font-weight:bold;box-shadow:0 5px 12px #0008;touch-action:none;user-select:none}.ctrl.active{background:#0b9c6b}.wheelWrap{display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto}.wheel{width:94px;height:94px;border:10px solid #20282b;border-radius:50%;background:radial-gradient(circle,#59666b 0 16%,#172126 17% 33%,transparent 34%);box-shadow:inset 0 0 0 2px #9ba7aa,0 5px 12px #0008;touch-action:none;position:relative}.wheel:before,.wheel:after{content:"";position:absolute;background:#899397;border-radius:5px}.wheel:before{width:9px;height:34px;left:calc(50% - 4px);top:5px}.wheel:after{height:9px;width:48px;left:calc(50% - 24px);top:39px}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#061a22d9;text-align:center}.card{max-width:360px;padding:24px;border:1px solid #ffffff44;border-radius:22px;background:#102c35;box-shadow:0 15px 45px #0009}.card h1{font-size:22px;margin:0 0 10px}.card p{font-size:13px;line-height:2;color:#d8e9ed}button#go{background:#12a16d;border:0;color:white;border-radius:12px;padding:13px 30px;font-size:17px;font-weight:bold}#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#071b24c9;border-radius:20px;padding:7px 11px;font-size:10px;white-space:nowrap;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="hud"><div class="panel"><b>رانندگی آزاد در خرمشهر</b><div id="area">نمونه آزمایشی سه‌بعدی</div></div><div class="panel"><div id="speed">۰</div><div>کیلومتر بر ساعت</div></div></div>
+<div id="hint">فرمان را به چپ و راست بکش؛ گاز و ترمز را نگه دار</div>
+<div id="controls"><div class="cluster"><div class="wheelWrap"><div class="wheel" id="wheel"></div><small>فرمان</small></div></div><div class="cluster"><button class="ctrl" id="gas">گاز</button><button class="ctrl" id="brake">ترمز</button></div></div>
+<div id="start"><div class="card"><h1>نسخه آزمایشی سه‌بعدی</h1><p>این اولین نمونه با محیط و دوربین سه‌بعدی واقعی است.<br>فعلاً خودرو مدل آزمایشی است؛ سمند دقیق و نقشه واقعی خرمشهر در مراحل بعدی ساخته می‌شوند.</p><button id="go">شروع رانندگی</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc6d8);scene.fog=new THREE.Fog(0x9bc6d8,65,230);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,500);camera.position.set(0,5.3,10.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f6ff,0x77705c,2.0));
+const sun=new THREE.DirectionalLight(0xffedcf,2.4);sun.position.set(-25,45,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
+const mat=(color,rough=.85,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const asphalt=mat(0x343a3c),sand=mat(0xb8ae91),lineMat=mat(0xf2e7c4),concrete=mat(0x9a9b91),windowMat=new THREE.MeshStandardMaterial({color:0x526c78,roughness:.35,metalness:.15}),palmMat=mat(0x59432b),leafMat=mat(0x286342);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),sand);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(15,360),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,-.04,-125);road.receiveShadow=true;scene.add(road);
+for(const x of [-7.35,7.35]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,360),lineMat);edge.position.set(x,.005,-125);scene.add(edge)}
+const dashes=[];for(let z=12;z>-350;z-=12){const d=new THREE.Mesh(new THREE.BoxGeometry(.16,.025,5.5),lineMat);d.position.set(0,.015,z);scene.add(d);dashes.push(d)}
+function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function makeCar(){const g=new THREE.Group();const black=new THREE.MeshStandardMaterial({color:0x111619,roughness:.28,metalness:.62});const glass=new THREE.MeshStandardMaterial({color:0x233c49,roughness:.18,metalness:.25});const tire=mat(0x111315,.96);const chrome=mat(0xb9c0c1,.25,.8);const red=mat(0xb51620,.3);
+box(g,2.05,.55,4.25,black,0,.78,0);box(g,1.83,.72,2.25,black,0,1.35,-.35);
+const roof=box(g,1.68,.12,1.85,black,0,1.76,-.36);
+box(g,1.65,.48,1.72,glass,0,1.39,-.38);
+box(g,1.96,.17,.12,chrome,0,.65,-2.13);box(g,1.9,.16,.12,chrome,0,.65,2.13);
+for(const side of [-1,1]){for(const z of [-1.38,1.38]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.23,20),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(side*1.03,.48,z);wheel.castShadow=true;g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.245,16),chrome);hub.rotation.z=Math.PI/2;hub.position.set(side*1.04,.48,z);g.add(hub)}box(g,.12,.23,.35,red,side*.88,.87,-2.08)}
+box(g,1.5,.07,.12,mat(0xd9d9d2,.3),0,.92,2.14);
+const plate=box(g,.62,.22,.035,mat(0xe8e3d4),0,.69,2.18);
+return g}
+const car=makeCar();car.position.set(0,0,0);scene.add(car);
+const buildings=[];const palms=[];const streetlights=[];
+function makeBuilding(side,z,index){const group=new THREE.Group();const w=4+Math.random()*3,h=4+Math.random()*5,d=4+Math.random()*3;const colors=[0xc9b99b,0xb9a88c,0xd0c5ad,0xaaa998,0xc6ae8c];const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(colors[index%colors.length]));body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;group.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.2,.22,d+.2),mat(0x75624c));roof.position.y=h+.08;group.add(roof);
+for(let floor=1;floor<h/1.8;floor++)for(let col=-1;col<=1;col++){const win=new THREE.Mesh(new THREE.PlaneGeometry(.75,.9),windowMat);win.position.set(col*w*.27, floor*1.65, d/2+.012);group.add(win)}
+if(index%3===0){const sign=box(group,w*.72,.55,.12,mat(0x9b3c2d),0,h*.68,d/2+.08);sign.position.y=h*.72}
+group.position.set(side*(10+w/2),0,z);scene.add(group);buildings.push(group)}
+function makePalm(side,z){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,4.5,8),palmMat);trunk.position.y=2.25;trunk.castShadow=true;g.add(trunk);for(let i=0;i<7;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.22,3.2,5),leafMat);leaf.position.set(Math.sin(i*Math.PI*2/7)*1.05,4.35+Math.cos(i*2.4)*.12,Math.cos(i*Math.PI*2/7)*1.05);leaf.rotation.z=Math.PI/2-Math.atan2(Math.cos(i*Math.PI*2/7),Math.sin(i*Math.PI*2/7));leaf.rotation.x=Math.cos(i*Math.PI*2/7)*.65;g.add(leaf)}g.position.set(side*9,0,z);scene.add(g);palms.push(g)}
+function makeLamp(side,z){const g=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,5.5,8),mat(0x424a49));pole.position.y=2.75;g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.2),mat(0x424a49));arm.position.set(0,5.35,side*.5);g.add(arm);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mat(0xffe2a0,.3));bulb.position.set(0,5.25,side*1.05);g.add(bulb);g.position.set(side*8.5,0,z);scene.add(g);streetlights.push(g)}
+for(let i=0;i<22;i++){const z=10-i*16;makeBuilding(-1,z,i);makeBuilding(1,z-8,i+1);if(i%2===0){makePalm(-1,z-5);makePalm(1,z-12);makeLamp(-1,z-10);makeLamp(1,z-18)}}
+let speed=0,steer=0,steerInput=0,gas=false,brake=false,started=false,travel=0,last=performance.now();
+const wheel=document.getElementById('wheel');let dragging=false,startX=0,startSteer=0;
+wheel.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startSteer=steerInput;wheel.setPointerCapture(e.pointerId)});
+wheel.addEventListener('pointermove',e=>{if(dragging){steerInput=THREE.MathUtils.clamp(startSteer+(e.clientX-startX)/65,-1,1);wheel.style.transform='rotate('+steerInput*115+'deg)'}});
+function endWheel(){dragging=false;steerInput=0;wheel.style.transform='rotate(0deg)'}wheel.addEventListener('pointerup',endWheel);wheel.addEventListener('pointercancel',endWheel);
+function hold(id,which){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();which(true);b.classList.add('active');b.setPointerCapture(e.pointerId)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{which(false);b.classList.remove('active')})}
+hold('gas',v=>gas=v);hold('brake',v=>brake=v);
+document.getElementById('go').onclick=()=>{started=true;document.getElementById('start').style.display='none';last=performance.now()};
+document.getElementById('area').textContent='خیابان آزمایشی سه‌بعدی';
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started){if(gas)speed=Math.min(38,speed+14*dt);else speed=Math.max(0,speed-4*dt);if(brake)speed=Math.max(0,speed-25*dt);steer+=(steerInput-steer)*Math.min(1,dt*5);car.position.x=THREE.MathUtils.clamp(car.position.x+steer*speed*.12*dt,-5.3,5.3);car.rotation.y=-steer*.08;travel+=speed*dt;for(const d of dashes){d.position.z+=speed*dt;if(d.position.z>12)d.position.z-=360}for(const list of [buildings,palms,streetlights])for(const obj of list){obj.position.z+=speed*dt;if(obj.position.z>20)obj.position.z-=352}document.getElementById('speed').textContent=Math.round(speed*3.6).toLocaleString('fa-IR')}
+const target=new THREE.Vector3(car.position.x*.48,1.1,-8);camera.position.x+=(car.position.x*.38-camera.position.x)*Math.min(1,dt*3);camera.position.y+=(5.3-camera.position.y)*Math.min(1,dt*2);camera.position.z+=(10.5-camera.position.z)*Math.min(1,dt*2);camera.lookAt(target);renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
+</script>
+</body></html>
