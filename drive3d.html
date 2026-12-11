@@ -88,10 +88,11 @@ function makePalm(side,z){const g=new THREE.Group();const trunk=new THREE.Mesh(n
 function makeLamp(side,z){const g=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,5.5,8),mat(0x424a49));pole.position.y=2.75;g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.2),mat(0x424a49));arm.position.set(0,5.35,side*.5);g.add(arm);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mat(0xffe2a0,.3));bulb.position.set(0,5.25,side*1.05);g.add(bulb);g.position.set(side*8.5,0,z);scene.add(g);streetlights.push(g)}
 for(let i=0;i<22;i++){const z=10-i*16;makeBuilding(-1,z,i);makeBuilding(1,z-8,i+1);if(i%2===0){makePalm(-1,z-5);makePalm(1,z-12);makeLamp(-1,z-10);makeLamp(1,z-18)}}
 let speed=0,steer=0,steerInput=0,gas=false,brake=false,started=false,travel=0,last=performance.now();
-const wheel=document.getElementById('wheel');let dragging=false,startX=0,startSteer=0;
-wheel.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startSteer=steerInput;wheel.setPointerCapture(e.pointerId)});
-wheel.addEventListener('pointermove',e=>{if(dragging){steerInput=THREE.MathUtils.clamp(startSteer+(e.clientX-startX)/65,-1,1);wheel.style.transform='rotate('+steerInput*115+'deg)'}});
-function endWheel(){dragging=false;steerInput=0;wheel.style.transform='rotate(0deg)'}wheel.addEventListener('pointerup',endWheel);wheel.addEventListener('pointercancel',endWheel);
+const wheel=document.getElementById('wheel');let dragging=false,lastPointerAngle=0,steerWheelAngle=0;
+function pointerAngle(e){const r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))}
+wheel.addEventListener('pointerdown',e=>{dragging=true;lastPointerAngle=pointerAngle(e);wheel.setPointerCapture(e.pointerId);e.preventDefault()});
+wheel.addEventListener('pointermove',e=>{if(!dragging)return;let a=pointerAngle(e),delta=a-lastPointerAngle;if(delta>Math.PI)delta-=Math.PI*2;if(delta< -Math.PI)delta+=Math.PI*2;lastPointerAngle=a;steerWheelAngle=THREE.MathUtils.clamp(steerWheelAngle+delta,-2.35,2.35);steerInput=steerWheelAngle/2.35;wheel.style.transform='rotate('+THREE.MathUtils.radToDeg(steerWheelAngle)+'deg)'});
+function endWheel(){dragging=false;steerWheelAngle=0;steerInput=0;wheel.style.transform='rotate(0deg)'}wheel.addEventListener('pointerup',endWheel);wheel.addEventListener('pointercancel',endWheel);wheel.addEventListener('lostpointercapture',()=>{if(dragging)endWheel()});
 function hold(id,which){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();which(true);b.classList.add('active');b.setPointerCapture(e.pointerId)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{which(false);b.classList.remove('active')})}
 hold('gas',v=>gas=v);hold('brake',v=>brake=v);
 document.getElementById('go').onclick=()=>{started=true;document.getElementById('start').style.display='none';last=performance.now()};
