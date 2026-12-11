@@ -37,12 +37,40 @@ const black=new THREE.MeshStandardMaterial({color:0x101416,roughness:.24,metalne
 const glass=new THREE.MeshStandardMaterial({color:0x172d38,roughness:.16,metalness:.28});
 const tire=mat(0x101214,.96),chrome=mat(0xc2c8c8,.22,.82),red=mat(0xa90e18,.28),head=mat(0xfff0c9,.22);
 const amber=mat(0xffa52b,.3);
-/* Low, long four-door sedan silhouette */
-box(g,2.02,.48,4.35,black,0,.72,0);
-box(g,1.98,.22,1.12,black,0,.99,-1.55); // sloping hood
-box(g,1.96,.22,.88,black,0,.98,1.62); // trunk
-box(g,1.82,.72,2.18,black,0,1.27,-.28);
-box(g,1.72,.12,1.62,black,0,1.69,-.30); // roof
+/* Custom lofted body shell: long bonnet, four-door cabin and raised boot,
+   shaped as a squared late-1990s Iranian family sedan rather than a generic box. */
+function shell(sections,material){
+  const vertices=[],indices=[];
+  for(const s of sections){
+    vertices.push(-s.w,s.lo,s.z, -s.tw,s.hi,s.z, s.tw,s.hi,s.z, s.w,s.lo,s.z);
+  }
+  for(let i=0;i<sections.length-1;i++)for(let j=0;j<4;j++){
+    const a=i*4+j,b=i*4+(j+1)%4,c=(i+1)*4+(j+1)%4,d=(i+1)*4+j;
+    indices.push(a,b,d,b,c,d);
+  }
+  indices.push(0,1,2,0,2,3);
+  const n=(sections.length-1)*4;
+  indices.push(n,n+3,n+2,n,n+2,n+1);
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return mesh;
+}
+shell([
+ {z:-2.18,w:.86,tw:.78,lo:.48,hi:.91},
+ {z:-1.92,w:1.00,tw:.91,lo:.43,hi:1.00},
+ {z:-1.35,w:1.02,tw:.98,lo:.42,hi:1.02},
+ {z:.92,w:1.02,tw:.98,lo:.42,hi:1.02},
+ {z:1.55,w:.99,tw:.93,lo:.44,hi:.99},
+ {z:2.16,w:.87,tw:.80,lo:.48,hi:.91}
+],black);
+// Cabin is narrower than the fenders, with a distinct roof and sloped pillars.
+shell([
+ {z:-1.22,w:.88,tw:.72,lo:1.00,hi:1.39},
+ {z:-.82,w:.89,tw:.84,lo:1.00,hi:1.70},
+ {z:.55,w:.89,tw:.84,lo:1.00,hi:1.70},
+ {z:1.03,w:.88,tw:.72,lo:1.00,hi:1.39}
+],black);
 // front and rear glass
 const frontGlass=box(g,1.67,.56,.045,glass,0,1.43,-1.30);frontGlass.rotation.x=-.22;
 const rearGlass=box(g,1.62,.48,.045,glass,0,1.40,.83);rearGlass.rotation.x=.28;
