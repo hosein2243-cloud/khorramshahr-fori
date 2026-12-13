@@ -99,7 +99,7 @@ textarea{min-height:88px;resize:vertical}
 footer{padding:27px 10px 38px;text-align:center;color:#82958b;font-size:11px}
 footer strong{color:var(--gold2)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.features{gap:7px}.feature{padding:11px 4px}.feature strong{font-size:11px}.feature small{font-size:9px}.hero{border-radius:23px}.stats{gap:5px}.stat strong{font-size:20px}}
-.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.location-cta{display:block;width:100%;padding:16px 18px;border:2px solid #f3dda5;border-radius:15px;background:linear-gradient(120deg,#f3dda5,#d8b66d);color:#10271d;font-size:15px;font-weight:900;box-shadow:0 8px 22px #d8b66d35;text-align:center}.location-cta:active{transform:scale(.99)}.map-tools .btn-outline{flex:1;min-width:130px}.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}.map-note{font-size:11px;color:var(--muted);margin:7px 0}.map-status{font-size:12px;color:var(--gold2);margin:8px 0}.order-details a{color:var(--gold2);text-decoration:underline}
+.map-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.location-cta{display:block;width:100%;padding:16px 18px;border:2px solid #f3dda5;border-radius:15px;background:linear-gradient(120deg,#f3dda5,#d8b66d);color:#10271d;font-size:15px;font-weight:900;box-shadow:0 8px 22px #d8b66d35;text-align:center}.location-cta:active{transform:scale(.99)}.map-tools .btn-outline{width:100%;min-height:46px}.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}.map-note{font-size:11px;color:var(--muted);margin:7px 0}.map-status{font-size:12px;color:var(--gold2);margin:8px 0}.order-details a{color:var(--gold2);text-decoration:underline}
 #loginArea,#adminPanel{display:none!important}
 </style>
 </head>
@@ -134,10 +134,10 @@ footer strong{color:var(--gold2)}
     <div class="field"><label for="address">آدرس دقیق محل تحویل</label><textarea id="address" maxlength="1000" placeholder="محله، خیابان، کوچه، پلاک..." autocomplete="street-address" required></textarea></div>
     <div class="field">
       <label>موقعیت محل تحویل (اختیاری)</label>
-      <button class="location-cta" id="toggleMapButton" type="button">📍 انتخاب موقعیت تحویل در خرمشهر یا آبادان</button>
-      <p class="map-note">محدوده نقشه هر دو شهر را نشان می‌دهد. می‌توانی شهر را انتخاب کنی، GPS را بزنی یا نشانگر را دقیقاً روی محل تحویل بگذاری. انتخاب موقعیت همچنان اختیاری است.</p>
+      <button class="location-cta" id="toggleMapButton" type="button">📍 انتخاب محل تحویل روی نقشه</button>
+      <p class="map-note">نقشه را روی محل تحویل لمس کن یا موقعیت فعلی‌ات را بگیر؛ بعد «ثبت این موقعیت» را بزن. وارد کردن آدرس هم کافی است و انتخاب نقشه اختیاری است.</p>
       <div id="mapPicker" class="hidden">
-        <div class="map-tools"><button class="btn-outline" id="khorramshahrViewButton" type="button">📍 خرمشهر</button><button class="btn-outline" id="abadanViewButton" type="button">📍 آبادان</button><button class="btn-outline" id="bothCitiesViewButton" type="button">نمایش هر دو شهر</button><button class="btn-outline" id="getLocationButton" type="button">استفاده از GPS من</button><button class="btn-outline" id="confirmLocationButton" type="button">تأیید این موقعیت</button><button class="btn-outline" id="clearLocationButton" type="button">پاک‌کردن موقعیت</button></div>
+        <div class="map-tools"><button class="btn-outline" id="getLocationButton" type="button">📍 موقعیت فعلی من</button><button class="btn-outline" id="confirmLocationButton" type="button">✓ ثبت این موقعیت</button></div>
         <div id="deliveryMap" class="map-box"></div>
         <div id="mapStatus" class="map-status">نشانگر را روی محل تحویل بگذار و سپس تأیید کن.</div>
       </div>
@@ -241,9 +241,6 @@ function initializeDeliveryMap(){
   setTimeout(()=>deliveryMap.invalidateSize(),150);
 }
 $("toggleMapButton").addEventListener('click',()=>{$("mapPicker").classList.toggle('hidden');if(!$("mapPicker").classList.contains('hidden')) initializeDeliveryMap();});
-$("khorramshahrViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.setView(KHORRAMSHAHR_CENTER,14);});
-$("abadanViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.setView(ABADAN_CENTER,14);});
-$("bothCitiesViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.fitBounds(BOTH_CITIES_BOUNDS,{padding:[18,18],maxZoom:11});});
 $("getLocationButton").addEventListener('click',()=>{
   if(!navigator.geolocation){$("mapStatus").textContent='GPS در این مرورگر پشتیبانی نمی‌شود؛ می‌توانی نشانگر را دستی جابه‌جا کنی.';return;}
   $("mapStatus").textContent='در حال دریافت موقعیت فعلی... اجازه دسترسی به مکان را بده.';
@@ -253,13 +250,7 @@ $("confirmLocationButton").addEventListener('click',()=>{
   if(draftLatitude===null||draftLongitude===null){$("mapStatus").textContent='اول روی نقشه یک نقطه انتخاب کن یا GPS را بزن.';return;}
   selectedLatitude=draftLatitude;selectedLongitude=draftLongitude;
   $("mapStatus").textContent='موقعیت محل تحویل ذخیره شد: '+selectedLatitude.toFixed(6)+', '+selectedLongitude.toFixed(6);
-  $("toggleMapButton").textContent='✓ موقعیت تحویل انتخاب شد؛ ویرایش روی نقشه';
-});
-$("clearLocationButton").addEventListener('click',()=>{
-  selectedLatitude=null;selectedLongitude=null;draftLatitude=null;draftLongitude=null;
-  if(deliveryMarker){deliveryMap.removeLayer(deliveryMarker);deliveryMarker=null;}
-  $("mapStatus").textContent='موقعیت پاک شد. آدرس دستی همچنان قابل استفاده است.';
-  $("toggleMapButton").textContent='📍 انتخاب موقعیت روی نقشه';
+  $("toggleMapButton").textContent='✓ محل تحویل انتخاب شد؛ برای تغییر لمس کن';
 });
 
 /* ثبت سفارش با همان تابع امن پایگاه داده */
