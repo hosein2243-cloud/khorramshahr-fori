@@ -133,9 +133,9 @@ footer strong{color:var(--gold2)}
     </div>
     <div class="field"><label for="address">آدرس دقیق محل تحویل</label><textarea id="address" maxlength="1000" placeholder="محله، خیابان، کوچه، پلاک..." autocomplete="street-address" required></textarea></div>
     <div class="field">
-      <label>موقعیت محل تحویل (اختیاری)</label>
+      <label>موقعیت محل تحویل <span class="required">*</span></label>
       <button class="location-cta" id="toggleMapButton" type="button">📍 انتخاب محل تحویل روی نقشه</button>
-      <p class="map-note">نقشه را روی محل تحویل لمس کن یا موقعیت فعلی‌ات را بگیر؛ بعد «ثبت این موقعیت» را بزن. وارد کردن آدرس هم کافی است و انتخاب نقشه اختیاری است.</p>
+      <p class="map-note">برای ثبت سفارش، انتخاب و تأیید موقعیت روی نقشه الزامی است. خدمات فقط در محدوده خرمشهر و آبادان انجام می‌شود.</p>
       <div id="mapPicker" class="hidden">
         <div class="map-tools"><button class="btn-outline" id="getLocationButton" type="button">📍 موقعیت فعلی من</button><button class="btn-outline" id="confirmLocationButton" type="button">✓ ثبت این موقعیت</button></div>
         <div id="deliveryMap" class="map-box"></div>
@@ -258,13 +258,25 @@ $('orderForm').addEventListener('submit', async function(event) {
   event.preventDefault(); hideMessage('orderMessage'); $('orderSuccess').classList.add('hidden');
   const customerName=$('name').value.trim(), phone=$('phone').value.trim(), address=$('address').value.trim(), productName=$('details').value.trim();
   if (!customerName || !phone || !address || !productName) { showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error'); return; }
+  if (selectedLatitude===null || selectedLongitude===null) {
+    showMessage('orderMessage','برای ثبت سفارش، محل تحویل را روی نقشه انتخاب و دکمه «ثبت این موقعیت» را بزن.','error');
+    $('toggleMapButton').scrollIntoView({behavior:'smooth',block:'center'});
+    $('mapPicker').classList.remove('hidden');
+    initializeDeliveryMap();
+    return;
+  }
+  const [southWest,northEast]=BOTH_CITIES_BOUNDS;
+  if (selectedLatitude<southWest[0] || selectedLatitude>northEast[0] || selectedLongitude<southWest[1] || selectedLongitude>northEast[1]) {
+    showMessage('orderMessage','این موقعیت خارج از محدوده فعلی خدمات خرمشهر و آبادان است. لطفاً موقعیت داخل محدوده را انتخاب کن.','error');
+    return;
+  }
   const button=$('submitOrder'); button.disabled=true; button.textContent='در حال ثبت سفارش...';
   try {
     const {data,error}=await supabaseClient.rpc('create_order',{p_customer_name:customerName,p_phone:phone,p_address:address,p_product_name:productName,p_latitude:selectedLatitude,p_longitude:selectedLongitude});
     if(error) throw error;
     if(data===null || data===undefined) throw new Error('شماره سفارش از سرور دریافت نشد.');
     $('newOrderId').textContent=String(data); $('trackId').value=data; $('trackPhone').value=phone;
-    $('orderSuccess').classList.remove('hidden'); $('orderForm').reset(); $('orderSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+    $('orderSuccess').classList.remove('hidden'); $('orderForm').reset(); selectedLatitude=null; selectedLongitude=null; draftLatitude=null; draftLongitude=null; $('mapStatus').textContent='نشانگر را روی محل تحویل بگذار و سپس تأیید کن.'; $('orderSuccess').scrollIntoView({behavior:'smooth',block:'center'});
   } catch(error) { showMessage('orderMessage','ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص'),'error'); }
   finally { button.disabled=false; button.textContent='ثبت سفارش من ✦'; }
 });
