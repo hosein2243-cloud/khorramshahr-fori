@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08251e">
-<meta name="description" content="خرمشهر فوری؛ سفارش آسان خرید و تحویل سریع کالا در خرمشهر">
+<meta name="description" content="خرمشهر فوری؛ خرید و تحویل سریع در خرمشهر و آبادان">
 <title>خرمشهر فوری | خرید آسان، تحویل سریع</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -99,7 +99,7 @@ textarea{min-height:88px;resize:vertical}
 footer{padding:27px 10px 38px;text-align:center;color:#82958b;font-size:11px}
 footer strong{color:var(--gold2)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.features{gap:7px}.feature{padding:11px 4px}.feature strong{font-size:11px}.feature small{font-size:9px}.hero{border-radius:23px}.stats{gap:5px}.stat strong{font-size:20px}}
-.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.map-tools .btn-outline{flex:1;min-width:130px}.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}.map-note{font-size:11px;color:var(--muted);margin:7px 0}.map-status{font-size:12px;color:var(--gold2);margin:8px 0}.order-details a{color:var(--gold2);text-decoration:underline}
+.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.location-cta{display:block;width:100%;padding:16px 18px;border:2px solid #f3dda5;border-radius:15px;background:linear-gradient(120deg,#f3dda5,#d8b66d);color:#10271d;font-size:15px;font-weight:900;box-shadow:0 8px 22px #d8b66d35;text-align:center}.location-cta:active{transform:scale(.99)}.map-tools .btn-outline{flex:1;min-width:130px}.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}.map-note{font-size:11px;color:var(--muted);margin:7px 0}.map-status{font-size:12px;color:var(--gold2);margin:8px 0}.order-details a{color:var(--gold2);text-decoration:underline}
 #loginArea,#adminPanel{display:none!important}
 </style>
 </head>
@@ -107,13 +107,13 @@ footer strong{color:var(--gold2)}
 <main class="page">
 <header class="topbar">
   <div class="brand"><div class="logo">خ</div><div><div class="brand-name">خرمشهر فوری</div><div class="brand-sub">خرید آسان، تحویل سریع</div></div></div>
-  <div class="live">ویژه شهر خرمشهر</div>
+  <div class="live">ویژه خرمشهر و آبادان</div>
 </header>
 
 <section class="hero">
   <div class="eyebrow">KHORRAMSHAHR FORI</div>
   <h1>هرچی لازم داری،<br><em>فوری برات می‌خریم!</em></h1>
-  <p>از هر جای خرمشهر خرید کن؛ فقط درخواستت رو ثبت کن تا تهیه کنیم و در محل بهت تحویل بدیم.</p>
+  <p>از خرمشهر یا آبادان سفارش بده؛ خریدت رو تهیه می‌کنیم و در محل تحویلت می‌دیم.</p>
   <div class="hero-actions"><a class="primary-link" href="#order">✦ ثبت سفارش فوری</a><a class="secondary-link" href="#tracking">پیگیری سفارش ←</a></div>
 </section>
 
@@ -134,10 +134,10 @@ footer strong{color:var(--gold2)}
     <div class="field"><label for="address">آدرس دقیق محل تحویل</label><textarea id="address" maxlength="1000" placeholder="محله، خیابان، کوچه، پلاک..." autocomplete="street-address" required></textarea></div>
     <div class="field">
       <label>موقعیت محل تحویل (اختیاری)</label>
-      <button class="btn-outline" id="toggleMapButton" type="button">📍 انتخاب موقعیت روی نقشه</button>
-      <p class="map-note">می‌تونی موقعیت فعلی‌ات رو با GPS بگیری یا نشانگر نقشه رو روی محل تحویل جابه‌جا کنی. انتخاب موقعیت اجباری نیست.</p>
+      <button class="location-cta" id="toggleMapButton" type="button">📍 انتخاب موقعیت تحویل در خرمشهر یا آبادان</button>
+      <p class="map-note">محدوده نقشه هر دو شهر را نشان می‌دهد. می‌توانی شهر را انتخاب کنی، GPS را بزنی یا نشانگر را دقیقاً روی محل تحویل بگذاری. انتخاب موقعیت همچنان اختیاری است.</p>
       <div id="mapPicker" class="hidden">
-        <div class="map-tools"><button class="btn-outline" id="getLocationButton" type="button">استفاده از GPS من</button><button class="btn-outline" id="confirmLocationButton" type="button">تأیید این موقعیت</button><button class="btn-outline" id="clearLocationButton" type="button">پاک‌کردن موقعیت</button></div>
+        <div class="map-tools"><button class="btn-outline" id="khorramshahrViewButton" type="button">📍 خرمشهر</button><button class="btn-outline" id="abadanViewButton" type="button">📍 آبادان</button><button class="btn-outline" id="bothCitiesViewButton" type="button">نمایش هر دو شهر</button><button class="btn-outline" id="getLocationButton" type="button">استفاده از GPS من</button><button class="btn-outline" id="confirmLocationButton" type="button">تأیید این موقعیت</button><button class="btn-outline" id="clearLocationButton" type="button">پاک‌کردن موقعیت</button></div>
         <div id="deliveryMap" class="map-box"></div>
         <div id="mapStatus" class="map-status">نشانگر را روی محل تحویل بگذار و سپس تأیید کن.</div>
       </div>
@@ -181,7 +181,7 @@ footer strong{color:var(--gold2)}
   <div id="adminMessage" class="message"></div><div id="ordersList"><div class="empty">برای دیدن سفارش‌ها وارد پنل شو.</div></div>
 </section>
 
-<footer><strong>خرمشهر فوری</strong><br>همراه شما برای خرید آسان و سریع در خرمشهر<br><span>© خرمشهر فوری</span></footer>
+<footer><strong>خرمشهر فوری</strong><br>همراه شما برای خرید آسان و سریع در خرمشهر و آبادان<br><span>© خرمشهر فوری</span></footer>
 </main>
 
 <script>
@@ -221,6 +221,8 @@ function safeText(value) { return String(value ?? '—').replace(/[&<>"']/g, ch 
 let selectedLatitude=null, selectedLongitude=null, draftLatitude=null, draftLongitude=null;
 let deliveryMap=null, deliveryMarker=null;
 const KHORRAMSHAHR_CENTER=[30.425,48.184];
+const ABADAN_CENTER=[30.347,48.293];
+const BOTH_CITIES_BOUNDS=[[30.29,48.10],[30.49,48.37]];
 function updateDraftMarker(lat,lon,zoom) {
   draftLatitude=lat; draftLongitude=lon;
   if(deliveryMarker) deliveryMarker.setLatLng([lat,lon]);
@@ -232,13 +234,16 @@ function updateDraftMarker(lat,lon,zoom) {
 function initializeDeliveryMap(){
   if(deliveryMap) {setTimeout(()=>deliveryMap.invalidateSize(),100);return;}
   if(!window.L){$("mapStatus").textContent='نقشه بارگذاری نشد؛ می‌توانی آدرس را دستی وارد کنی.';return;}
-  deliveryMap=L.map('deliveryMap').setView(KHORRAMSHAHR_CENTER,13);
+  deliveryMap=L.map('deliveryMap').fitBounds(BOTH_CITIES_BOUNDS,{padding:[18,18],maxZoom:11});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(deliveryMap);
   deliveryMap.on('click',e=>updateDraftMarker(e.latlng.lat,e.latlng.lng,false));
   if(selectedLatitude!==null) updateDraftMarker(selectedLatitude,selectedLongitude,false);
   setTimeout(()=>deliveryMap.invalidateSize(),150);
 }
 $("toggleMapButton").addEventListener('click',()=>{$("mapPicker").classList.toggle('hidden');if(!$("mapPicker").classList.contains('hidden')) initializeDeliveryMap();});
+$("khorramshahrViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.setView(KHORRAMSHAHR_CENTER,14);});
+$("abadanViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.setView(ABADAN_CENTER,14);});
+$("bothCitiesViewButton").addEventListener("click",()=>{if(!deliveryMap)initializeDeliveryMap();deliveryMap.fitBounds(BOTH_CITIES_BOUNDS,{padding:[18,18],maxZoom:11});});
 $("getLocationButton").addEventListener('click',()=>{
   if(!navigator.geolocation){$("mapStatus").textContent='GPS در این مرورگر پشتیبانی نمی‌شود؛ می‌توانی نشانگر را دستی جابه‌جا کنی.';return;}
   $("mapStatus").textContent='در حال دریافت موقعیت فعلی... اجازه دسترسی به مکان را بده.';
