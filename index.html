@@ -129,7 +129,7 @@ footer strong{color:var(--gold2)}
   <form id="orderForm" onsubmit="return false;">
     <div class="grid">
       <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" maxlength="100" placeholder="مثلاً علی محمدی" autocomplete="name" required></div>
-      <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" maxlength="15" placeholder="09123456789" autocomplete="tel" required></div>
+      <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" required></div>
     </div>
     <div class="field"><label for="details">چه کالایی نیاز داری؟</label><textarea id="details" maxlength="2000" placeholder="نام کالا، تعداد، مدل و توضیحات..." required></textarea></div>
     <div class="field">
@@ -155,7 +155,7 @@ footer strong{color:var(--gold2)}
   <p class="hint">شماره سفارش و شماره موبایلی که موقع ثبت وارد کردی رو بنویس.</p>
   <div class="grid">
     <div class="field"><label for="trackId">شماره سفارش</label><input id="trackId" type="number" inputmode="numeric" placeholder="شماره سفارش"></div>
-    <div class="field"><label for="trackPhone">شماره موبایل</label><input id="trackPhone" type="tel" inputmode="tel" placeholder="شماره موبایل"></div>
+    <div class="field"><label for="trackPhone">شماره موبایل</label><input id="trackPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="شماره موبایل"></div>
   </div>
   <button class="btn" id="trackButton" type="button">بررسی وضعیت سفارش</button>
   <div id="trackMessage" class="message"></div><div id="trackResult" class="hidden"></div>
@@ -203,6 +203,22 @@ function showMessage(id, message, type) {
   const el = $(id); el.textContent = message; el.className = 'message show ' + type;
 }
 function hideMessage(id) { $(id).className = 'message'; }
+
+function normalizeIranMobile(value) {
+  return String(value ?? '')
+    .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+    .replace(/[\s\-()]/g, '');
+}
+function isValidIranMobile(value) {
+  return /^09[0-9]{9}$/.test(normalizeIranMobile(value));
+}
+['phone','trackPhone'].forEach(id => {
+  const field = document.getElementById(id);
+  if (field) field.addEventListener('input', () => {
+    field.value = normalizeIranMobile(field.value).replace(/[^0-9]/g, '').slice(0, 11);
+  });
+});
 function formatDate(value) {
   if (!value) return '—';
   const date = new Date(value);
@@ -257,8 +273,9 @@ $("confirmLocationButton").addEventListener('click',()=>{
 /* ثبت سفارش با همان تابع امن پایگاه داده */
 $('orderForm').addEventListener('submit', async function(event) {
   event.preventDefault(); hideMessage('orderMessage'); $('orderSuccess').classList.add('hidden');
-  const customerName=$('name').value.trim(), phone=$('phone').value.trim(), address=$('address').value.trim(), productName=$('details').value.trim();
+  const customerName=$('name').value.trim(), phone=normalizeIranMobile($('phone').value), address=$('address').value.trim(), productName=$('details').value.trim();
   if (!customerName || !phone || !address || !productName) { showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error'); return; }
+  if (!isValidIranMobile(phone)) { showMessage('orderMessage','شماره موبایل معتبر وارد کن؛ شماره باید دقیقاً ۱۱ رقم و با 09 شروع شود.','error'); $('phone').focus(); return; }
   if (selectedLatitude===null || selectedLongitude===null) {
     showMessage('orderMessage','برای ثبت سفارش، محل تحویل را روی نقشه انتخاب و دکمه «ثبت این موقعیت» را بزن.','error');
     $('toggleMapButton').scrollIntoView({behavior:'smooth',block:'center'});
@@ -285,8 +302,9 @@ $('orderForm').addEventListener('submit', async function(event) {
 /* پیگیری سفارش با همان RPC قبلی */
 $('trackButton').addEventListener('click', async function() {
   hideMessage('trackMessage'); $('trackResult').classList.add('hidden');
-  const orderId=Number($('trackId').value), phone=$('trackPhone').value.trim();
+  const orderId=Number($('trackId').value), phone=normalizeIranMobile($('trackPhone').value);
   if(!orderId || !phone) { showMessage('trackMessage','شماره سفارش و موبایل را وارد کن.','error'); return; }
+  if(!isValidIranMobile(phone)) { showMessage('trackMessage','شماره موبایل معتبر وارد کن؛ شماره باید دقیقاً ۱۱ رقم و با 09 شروع شود.','error'); $('trackPhone').focus(); return; }
   const button=this; button.disabled=true; button.textContent='در حال بررسی...';
   try {
     const {data,error}=await supabaseClient.rpc('track_order',{p_order_id:orderId,p_phone:phone});
