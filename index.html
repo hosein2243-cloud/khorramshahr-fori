@@ -213,11 +213,18 @@ function normalizeIranMobile(value) {
 function isValidIranMobile(value) {
   return /^09[0-9]{9}$/.test(normalizeIranMobile(value));
 }
+const MOBILE_ERROR_TEXT = 'لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.';
 ['phone','trackPhone'].forEach(id => {
   const field = document.getElementById(id);
-  if (field) field.addEventListener('input', () => {
-    field.value = normalizeIranMobile(field.value).replace(/[^0-9]/g, '').slice(0, 11);
-  });
+  if (field) {
+    field.addEventListener('input', () => {
+      field.value = normalizeIranMobile(field.value).replace(/[^0-9]/g, '').slice(0, 11);
+      field.setCustomValidity(field.value && !isValidIranMobile(field.value) ? MOBILE_ERROR_TEXT : '');
+    });
+    field.addEventListener('blur', () => {
+      field.setCustomValidity(field.value && !isValidIranMobile(field.value) ? MOBILE_ERROR_TEXT : '');
+    });
+  }
 });
 function formatDate(value) {
   if (!value) return '—';
@@ -275,7 +282,7 @@ $('orderForm').addEventListener('submit', async function(event) {
   event.preventDefault(); hideMessage('orderMessage'); $('orderSuccess').classList.add('hidden');
   const customerName=$('name').value.trim(), phone=normalizeIranMobile($('phone').value), address=$('address').value.trim(), productName=$('details').value.trim();
   if (!customerName || !phone || !address || !productName) { showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error'); return; }
-  if (!isValidIranMobile(phone)) { showMessage('orderMessage','شماره موبایل معتبر وارد کن؛ شماره باید دقیقاً ۱۱ رقم و با 09 شروع شود.','error'); $('phone').focus(); return; }
+  if (!isValidIranMobile(phone)) { showMessage('orderMessage','لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.','error'); $('phone').focus(); return; }
   if (selectedLatitude===null || selectedLongitude===null) {
     showMessage('orderMessage','برای ثبت سفارش، محل تحویل را روی نقشه انتخاب و دکمه «ثبت این موقعیت» را بزن.','error');
     $('toggleMapButton').scrollIntoView({behavior:'smooth',block:'center'});
@@ -304,7 +311,7 @@ $('trackButton').addEventListener('click', async function() {
   hideMessage('trackMessage'); $('trackResult').classList.add('hidden');
   const orderId=Number($('trackId').value), phone=normalizeIranMobile($('trackPhone').value);
   if(!orderId || !phone) { showMessage('trackMessage','شماره سفارش و موبایل را وارد کن.','error'); return; }
-  if(!isValidIranMobile(phone)) { showMessage('trackMessage','شماره موبایل معتبر وارد کن؛ شماره باید دقیقاً ۱۱ رقم و با 09 شروع شود.','error'); $('trackPhone').focus(); return; }
+  if(!isValidIranMobile(phone)) { showMessage('trackMessage','لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.','error'); $('trackPhone').focus(); return; }
   const button=this; button.disabled=true; button.textContent='در حال بررسی...';
   try {
     const {data,error}=await supabaseClient.rpc('track_order',{p_order_id:orderId,p_phone:phone});
