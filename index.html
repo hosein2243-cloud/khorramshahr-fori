@@ -1,3 +1,4 @@
+```
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -126,7 +127,7 @@ footer strong{color:var(--gold2)}
 <section class="section" id="order">
   <div class="section-head"><div class="section-icon">✚</div><h2>ثبت سفارش جدید</h2></div>
   <p class="hint">مشخصاتت رو وارد کن؛ بعد از بررسی، هزینه کالا و خدمات بهت اعلام می‌شه.</p>
-  <form id="orderForm" onsubmit="return false;">
+  <form id="orderForm" novalidate onsubmit="return false;">
     <div class="grid">
       <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" maxlength="100" placeholder="مثلاً علی محمدی" autocomplete="name" required></div>
       <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" required></div>
@@ -428,3 +429,4 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 </script>
 </body>
 </html>
+```
