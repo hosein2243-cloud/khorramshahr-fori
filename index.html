@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,12 +7,12 @@
 <meta name="description" content="خرمشهر فوری؛ خرید و تحویل سریع در خرمشهر و آبادان">
 <title>خرمشهر فوری | خرید آسان، تحویل سریع</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/1.4.0/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://static.neshan.org/sdk/leaflet/1.4.0/leaflet.js"></script>
 <style>
 :root{--bg:#071b16;--surface:#0d2b22;--surface2:#12372b;--green:#0b8b65;--mint:#31c495;--gold:#d8b66d;--gold2:#f3dda5;--text:#f7fbf8;--muted:#a9bdb3;--line:rgba(216,182,109,.22);--shadow:0 18px 48px #0004}
 *{box-sizing:border-box}
@@ -64,10 +63,7 @@ textarea{min-height:88px;resize:vertical}
 .message{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px}
 .message.show{display:block}
 .message.error{background:#e46d6518;color:#ffd8d4;border:1px solid #e46d6540}
-.message.success{background:#31c49518;color:#c9f8e4;border:1px solid #31c49545}
-.phone-error{display:none;margin-top:6px;color:#ffaaa3;font-size:11px;font-weight:700;line-height:1.8}
-.phone-error.show{display:block}
-input.input-error{border-color:#e46d65;box-shadow:0 0 0 2px #e46d6520}
+.message.success{background:#31c49518;color:#c9f8e4;border:1px solid #31c49545}\n.field-error{display:none;color:#ffaaa3;font-size:11px;font-weight:700;margin-top:6px;line-height:1.8}.field-error.show{display:block}input.invalid{border-color:#e46d65;box-shadow:0 0 0 2px #e46d6520}
 .hidden{display:none!important}
 .success-box{margin-top:15px;padding:17px;text-align:center;border:1px solid #31c49570;border-radius:15px;background:#31c49512}
 .success-box strong{display:block;color:var(--gold2);font-size:26px}
@@ -103,14 +99,7 @@ input.input-error{border-color:#e46d65;box-shadow:0 0 0 2px #e46d6520}
 footer{padding:27px 10px 38px;text-align:center;color:#82958b;font-size:11px}
 footer strong{color:var(--gold2)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.features{gap:7px}.feature{padding:11px 4px}.feature strong{font-size:11px}.feature small{font-size:9px}.hero{border-radius:23px}.stats{gap:5px}.stat strong{font-size:20px}}
-.map-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.location-cta{display:block;width:100%;padding:16px 18px;border:2px solid #f3dda5;border-radius:15px;background:linear-gradient(120deg,#f3dda5,#d8b66d);color:#10271d;font-size:15px;font-weight:900;box-shadow:0 8px 22px #d8b66d35;text-align:center}
-.location-cta:active{transform:scale(.99)}
-.map-tools .btn-outline{width:100%;min-height:46px}
-.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}
-.map-note{font-size:11px;color:var(--muted);margin:7px 0}
-.map-status{font-size:12px;color:var(--gold2);margin:8px 0}
-.order-details a{color:var(--gold2);text-decoration:underline}
+.map-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.location-cta{display:block;width:100%;padding:16px 18px;border:2px solid #f3dda5;border-radius:15px;background:linear-gradient(120deg,#f3dda5,#d8b66d);color:#10271d;font-size:15px;font-weight:900;box-shadow:0 8px 22px #d8b66d35;text-align:center}.location-cta:active{transform:scale(.99)}.map-tools .btn-outline{width:100%;min-height:46px}.map-box{height:300px;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:10px 0;background:#dce5df}.map-note{font-size:11px;color:var(--muted);margin:7px 0}.map-status{font-size:12px;color:var(--gold2);margin:8px 0}.order-details a{color:var(--gold2);text-decoration:underline}
 #loginArea,#adminPanel{display:none!important}
 </style>
 </head>
@@ -140,11 +129,7 @@ footer strong{color:var(--gold2)}
   <form id="orderForm" novalidate onsubmit="return false;">
     <div class="grid">
       <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" maxlength="100" placeholder="مثلاً علی محمدی" autocomplete="name" required></div>
-      <div class="field">
-        <label for="phone">شماره موبایل</label>
-        <input id="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" required>
-        <div id="phoneError" class="phone-error" role="alert">لطفاً شماره موبایل را به‌صورت ۱۱ رقمی و با 09 وارد کنید.</div>
-      </div>
+      <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" aria-describedby="phoneError" required><small id="phoneError" class="field-error" role="alert"></small></div>
     </div>
     <div class="field"><label for="details">چه کالایی نیاز داری؟</label><textarea id="details" maxlength="2000" placeholder="نام کالا، تعداد، مدل و توضیحات..." required></textarea></div>
     <div class="field">
@@ -170,11 +155,7 @@ footer strong{color:var(--gold2)}
   <p class="hint">شماره سفارش و شماره موبایلی که موقع ثبت وارد کردی رو بنویس.</p>
   <div class="grid">
     <div class="field"><label for="trackId">شماره سفارش</label><input id="trackId" type="number" inputmode="numeric" placeholder="شماره سفارش"></div>
-    <div class="field">
-      <label for="trackPhone">شماره موبایل</label>
-      <input id="trackPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="شماره موبایل">
-      <div id="trackPhoneError" class="phone-error" role="alert">لطفاً شماره موبایل را به‌صورت ۱۱ رقمی و با 09 وارد کنید.</div>
-    </div>
+    <div class="field"><label for="trackPhone">شماره موبایل</label><input id="trackPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="شماره موبایل" aria-describedby="trackPhoneError"><small id="trackPhoneError" class="field-error" role="alert"></small></div>
   </div>
   <button class="btn" id="trackButton" type="button">بررسی وضعیت سفارش</button>
   <div id="trackMessage" class="message"></div><div id="trackResult" class="hidden"></div>
@@ -205,6 +186,7 @@ footer strong{color:var(--gold2)}
 </main>
 
 <script>
+// اگر کتابخانه Supabase بارگذاری نشود، فرم نباید صفحه را دوباره بارگذاری کند.
 if (!window.supabase || typeof window.supabase.createClient !== 'function') {
   const message = document.getElementById('orderMessage');
   if (message) { message.textContent = 'ارتباط با سرویس ثبت سفارش برقرار نشد. اینترنت را بررسی کن و صفحه را دوباره باز کن.'; message.className = 'message show error'; }
@@ -231,43 +213,32 @@ function normalizeIranMobile(value) {
 function isValidIranMobile(value) {
   return /^09[0-9]{9}$/.test(normalizeIranMobile(value));
 }
-
-const MOBILE_ERROR_TEXT = 'لطفاً شماره موبایل را به‌صورت ۱۱ رقمی و با 09 وارد کنید.';
-
-function showPhoneError(fieldId, errorId) {
-  const field = $(fieldId);
-  const error = $(errorId);
-  const invalid = !isValidIranMobile(field.value);
-  error.classList.toggle('show', invalid);
-  field.classList.toggle('input-error', invalid);
-  return !invalid;
+const MOBILE_ERROR_TEXT = 'لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.';
+function updateMobileError(field, errorId, showEmpty) {
+  const errorEl = document.getElementById(errorId);
+  const value = normalizeIranMobile(field.value);
+  const message = !value
+    ? (showEmpty ? 'لطفاً شماره موبایل را وارد کنید.' : '')
+    : (!isValidIranMobile(value) ? MOBILE_ERROR_TEXT : '');
+  field.setCustomValidity(message);
+  field.classList.toggle('invalid', Boolean(message));
+  if (errorEl) {
+    errorEl.textContent = message;
+    errorEl.classList.toggle('show', Boolean(message));
+  }
 }
-
-function clearPhoneError(fieldId, errorId) {
-  $(errorId).classList.remove('show');
-  $(fieldId).classList.remove('input-error');
-}
-
-['phone','trackPhone'].forEach(id => {
-  const field = $(id);
-  const errorId = id === 'phone' ? 'phoneError' : 'trackPhoneError';
-
+[
+  {id:'phone', errorId:'phoneError'},
+  {id:'trackPhone', errorId:'trackPhoneError'}
+].forEach(({id,errorId}) => {
+  const field = document.getElementById(id);
+  if (!field) return;
   field.addEventListener('input', () => {
     field.value = normalizeIranMobile(field.value).replace(/[^0-9]/g, '').slice(0, 11);
-
-    if (!field.value) {
-      clearPhoneError(id, errorId);
-      return;
-    }
-
-    showPhoneError(id, errorId);
+    updateMobileError(field, errorId, false);
   });
-
-  field.addEventListener('blur', () => {
-    if (field.value.trim()) showPhoneError(id, errorId);
-  });
+  field.addEventListener('blur', () => updateMobileError(field, errorId, true));
 });
-
 function formatDate(value) {
   if (!value) return '—';
   const date = new Date(value);
@@ -283,12 +254,12 @@ function statusLabel(status) {
 }
 function safeText(value) { return String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
+// انتخاب موقعیت تحویل؛ مختصات فقط پس از زدن دکمه تأیید به سفارش فرستاده می‌شود.
 let selectedLatitude=null, selectedLongitude=null, draftLatitude=null, draftLongitude=null;
 let deliveryMap=null, deliveryMarker=null;
 const KHORRAMSHAHR_CENTER=[30.425,48.184];
 const ABADAN_CENTER=[30.347,48.293];
 const BOTH_CITIES_BOUNDS=[[30.29,48.10],[30.49,48.37]];
-
 function updateDraftMarker(lat,lon,zoom) {
   draftLatitude=lat; draftLongitude=lon;
   if(deliveryMarker) deliveryMarker.setLatLng([lat,lon]);
@@ -298,19 +269,40 @@ function updateDraftMarker(lat,lon,zoom) {
   $("mapStatus").textContent='موقعیت روی نقشه: '+lat.toFixed(6)+', '+lon.toFixed(6)+' — برای ثبت سفارش، «تأیید این موقعیت» را بزن.';
 }
 function initializeDeliveryMap(){
-  if(deliveryMap) {setTimeout(()=>deliveryMap.invalidateSize(),100);return;}
-  if(!window.L){$("mapStatus").textContent='نقشه بارگذاری نشد؛ می‌توانی آدرس را دستی وارد کنی.';return;}
-  deliveryMap=L.map('deliveryMap').fitBounds(BOTH_CITIES_BOUNDS,{padding:[18,18],maxZoom:11});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(deliveryMap);
-  deliveryMap.on('click',e=>updateDraftMarker(e.latlng.lat,e.latlng.lng,false));
-  if(selectedLatitude!==null) updateDraftMarker(selectedLatitude,selectedLongitude,false);
-  setTimeout(()=>deliveryMap.invalidateSize(),150);
+  const mapBox=$("deliveryMap");
+  if(deliveryMap) {setTimeout(()=>deliveryMap.invalidateSize(),250);return;}
+  if(!window.L){$("mapStatus").textContent='کتابخانه نقشه نشان بارگذاری نشد. اتصال اینترنت را بررسی و دوباره نقشه را باز کن.';return;}
+  try {
+    $("mapStatus").textContent='در حال بارگذاری نقشه نشان…';
+    deliveryMap=new L.Map('deliveryMap',{key:'web.88df21eadf89435db549c52a09270223',maptype:'dreamy',poi:true,traffic:false,center:KHORRAMSHAHR_CENTER,zoom:12});
+    // Start centered on Khorramshahr. fitBounds while the picker is hidden can
+    // leave Leaflet/Neshan with a blank tile viewport on mobile; resize after reveal.
+    deliveryMap.setView(KHORRAMSHAHR_CENTER,12);
+    deliveryMap.on('click',e=>updateDraftMarker(e.latlng.lat,e.latlng.lng,false));
+    deliveryMap.on('load',()=>{$("mapStatus").textContent='نقشه نشان بارگذاری شد؛ روی محل تحویل بزن یا نشانگر را جابه‌جا کن.';});
+    deliveryMap.on('tileerror',()=>{$("mapStatus").textContent='نقشه نشان خطا داد. در پنل نشان دامنه سایت و مجوز Web Map را بررسی کن.';});
+    if(selectedLatitude!==null) updateDraftMarker(selectedLatitude,selectedLongitude,false);
+    // Leaflet/Neshan needs a resize after its initially hidden container becomes visible.
+    [100,350,800].forEach(delay=>setTimeout(()=>{if(deliveryMap)deliveryMap.invalidateSize(true);},delay));
+    setTimeout(()=>{
+      if(mapBox && mapBox.querySelector('.leaflet-tile-pane') && mapBox.querySelectorAll('.leaflet-tile-loaded').length===0)
+        $("mapStatus").textContent='نقشه ساخته شد اما کاشی‌ها دریافت نشدند؛ دامنه مجاز کلید نشان را بررسی کن (خرمشهرفوری و دامنه‌ای که سایت با آن باز می‌شود).';
+      else if(deliveryMap) $("mapStatus").textContent='نقشه نشان آماده است؛ روی محل تحویل بزن یا نشانگر را جابه‌جا کن.';
+    },5000);
+  } catch(err) {
+    deliveryMap=null;
+    $("mapStatus").textContent='راه‌اندازی نقشه نشان ناموفق شد. دامنه مجاز کلید و اتصال اینترنت را بررسی کن.';
+    console.error('Neshan map initialization failed:',err);
+  }
 }
 $("toggleMapButton").addEventListener('click',()=>{$("mapPicker").classList.toggle('hidden');if(!$("mapPicker").classList.contains('hidden')) initializeDeliveryMap();});
 $("getLocationButton").addEventListener('click',()=>{
+  // Make sure the map is initialized and visible before GPS places its marker.
+  if($("mapPicker").classList.contains('hidden')) $("mapPicker").classList.remove('hidden');
+  initializeDeliveryMap();
   if(!navigator.geolocation){$("mapStatus").textContent='GPS در این مرورگر پشتیبانی نمی‌شود؛ می‌توانی نشانگر را دستی جابه‌جا کنی.';return;}
   $("mapStatus").textContent='در حال دریافت موقعیت فعلی... اجازه دسترسی به مکان را بده.';
-  navigator.geolocation.getCurrentPosition(pos=>{if(!deliveryMap)initializeDeliveryMap();updateDraftMarker(pos.coords.latitude,pos.coords.longitude,true);},err=>{$("mapStatus").textContent=err.code===1?'اجازه GPS داده نشد. می‌توانی موقعیت را دستی روی نقشه انتخاب کنی.':'دریافت GPS ممکن نشد؛ نقشه را دستی انتخاب کن.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  navigator.geolocation.getCurrentPosition(pos=>{if(!deliveryMap)initializeDeliveryMap();updateDraftMarker(pos.coords.latitude,pos.coords.longitude,true);},err=>{$("mapStatus").textContent=err.code===1?'مجوز مکان برای سایت بسته است. در تنظیمات Chrome برای khorramshahrfori.ir گزینه مکان را روی اجازه قرار بده؛ یا موقعیت را دستی روی نقشه انتخاب کن.':err.code===2?'موقعیت گوشی پیدا نشد؛ مکان‌یابی گوشی را روشن کن یا روی نقشه دستی انتخاب کن.':'GPS زمان‌بر شد؛ مکان‌یابی گوشی را روشن کن یا موقعیت را دستی روی نقشه انتخاب کن.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 });
 $("confirmLocationButton").addEventListener('click',()=>{
   if(draftLatitude===null||draftLongitude===null){$("mapStatus").textContent='اول روی نقشه یک نقطه انتخاب کن یا GPS را بزن.';return;}
@@ -319,37 +311,17 @@ $("confirmLocationButton").addEventListener('click',()=>{
   $("toggleMapButton").textContent='✓ محل تحویل انتخاب شد؛ برای تغییر لمس کن';
 });
 
+/* ثبت سفارش با همان تابع امن پایگاه داده */
 $('orderForm').addEventListener('submit', async function(event) {
-  event.preventDefault();
-  hideMessage('orderMessage');
-  $('orderSuccess').classList.add('hidden');
-
-  const customerName=$('name').value.trim();
-  const phone=normalizeIranMobile($('phone').value);
-  const address=$('address').value.trim();
-  const productName=$('details').value.trim();
-
-  if (!customerName || !phone || !address || !productName) {
-    showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error');
-    if (!phone) {
-      $('phoneError').textContent='لطفاً شماره موبایل را وارد کن.';
-      $('phoneError').classList.add('show');
-      $('phone').classList.add('input-error');
-    }
-    return;
-  }
-
-  if (!isValidIranMobile(phone)) {
-    $('phoneError').textContent=MOBILE_ERROR_TEXT;
-    $('phoneError').classList.add('show');
-    $('phone').classList.add('input-error');
-    showMessage('orderMessage',MOBILE_ERROR_TEXT,'error');
+  event.preventDefault(); hideMessage('orderMessage'); $('orderSuccess').classList.add('hidden');
+  const customerName=$('name').value.trim(), phone=normalizeIranMobile($('phone').value), address=$('address').value.trim(), productName=$('details').value.trim();
+  if (!phone || !isValidIranMobile(phone)) {
+    updateMobileError($('phone'), 'phoneError', true);
     $('phone').focus();
+    showMessage('orderMessage', phone ? MOBILE_ERROR_TEXT : 'لطفاً شماره موبایل را وارد کن.','error');
     return;
   }
-
-  clearPhoneError('phone','phoneError');
-
+  if (!customerName || !address || !productName) { showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error'); return; }
   if (selectedLatitude===null || selectedLongitude===null) {
     showMessage('orderMessage','برای ثبت سفارش، محل تحویل را روی نقشه انتخاب و دکمه «ثبت این موقعیت» را بزن.','error');
     $('toggleMapButton').scrollIntoView({behavior:'smooth',block:'center'});
@@ -357,193 +329,77 @@ $('orderForm').addEventListener('submit', async function(event) {
     initializeDeliveryMap();
     return;
   }
-
   const [southWest,northEast]=BOTH_CITIES_BOUNDS;
   if (selectedLatitude<southWest[0] || selectedLatitude>northEast[0] || selectedLongitude<southWest[1] || selectedLongitude>northEast[1]) {
     showMessage('orderMessage','این موقعیت خارج از محدوده فعلی خدمات خرمشهر و آبادان است. لطفاً موقعیت داخل محدوده را انتخاب کن.','error');
     return;
   }
-
-  const button=$('submitOrder');
-  button.disabled=true;
-  button.textContent='در حال ثبت سفارش...';
-
+  const button=$('submitOrder'); button.disabled=true; button.textContent='در حال ثبت سفارش...';
   try {
     const {data,error}=await supabaseClient.rpc('create_order',{p_customer_name:customerName,p_phone:phone,p_address:address,p_product_name:productName,p_latitude:selectedLatitude,p_longitude:selectedLongitude});
     if(error) throw error;
     if(data===null || data===undefined) throw new Error('شماره سفارش از سرور دریافت نشد.');
-
-    $('newOrderId').textContent=String(data);
-    $('trackId').value=data;
-    $('trackPhone').value=phone;
-    clearPhoneError('trackPhone','trackPhoneError');
-
-    $('orderSuccess').classList.remove('hidden');
-    $('orderForm').reset();
-
-    selectedLatitude=null;
-    selectedLongitude=null;
-    draftLatitude=null;
-    draftLongitude=null;
-
-    $('mapStatus').textContent='نشانگر را روی محل تحویل بگذار و سپس تأیید کن.';
-    $('toggleMapButton').textContent='📍 انتخاب محل تحویل روی نقشه';
-    $('orderSuccess').scrollIntoView({behavior:'smooth',block:'center'});
-  } catch(error) {
-    showMessage('orderMessage','ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص'),'error');
-  }
-  finally {
-    button.disabled=false;
-    button.textContent='ثبت سفارش من ✦';
-  }
+    $('newOrderId').textContent=String(data); $('trackId').value=data; $('trackPhone').value=phone;
+    $('orderSuccess').classList.remove('hidden'); $('orderForm').reset(); selectedLatitude=null; selectedLongitude=null; draftLatitude=null; draftLongitude=null; $('mapStatus').textContent='نشانگر را روی محل تحویل بگذار و سپس تأیید کن.'; $('orderSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+  } catch(error) { showMessage('orderMessage','ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص'),'error'); }
+  finally { button.disabled=false; button.textContent='ثبت سفارش من ✦'; }
 });
 
+/* پیگیری سفارش با همان RPC قبلی */
 $('trackButton').addEventListener('click', async function() {
-  hideMessage('trackMessage');
-  $('trackResult').classList.add('hidden');
-
-  const orderId=Number($('trackId').value);
-  const phone=normalizeIranMobile($('trackPhone').value);
-
-  if(!orderId || !phone) {
-    showMessage('trackMessage','شماره سفارش و موبایل را وارد کن.','error');
-    if (!phone) {
-      $('trackPhoneError').textContent='لطفاً شماره موبایل را وارد کن.';
-      $('trackPhoneError').classList.add('show');
-      $('trackPhone').classList.add('input-error');
-    }
-    return;
-  }
-
-  if(!isValidIranMobile(phone)) {
-    $('trackPhoneError').textContent=MOBILE_ERROR_TEXT;
-    $('trackPhoneError').classList.add('show');
-    $('trackPhone').classList.add('input-error');
-    showMessage('trackMessage',MOBILE_ERROR_TEXT,'error');
-    $('trackPhone').focus();
-    return;
-  }
-
-  clearPhoneError('trackPhone','trackPhoneError');
-
-  const button=this;
-  button.disabled=true;
-  button.textContent='در حال بررسی...';
-
+  hideMessage('trackMessage'); $('trackResult').classList.add('hidden');
+  const orderId=Number($('trackId').value), phone=normalizeIranMobile($('trackPhone').value);
+  if(!orderId || !phone) { showMessage('trackMessage','شماره سفارش و موبایل را وارد کن.','error'); return; }
+  if(!isValidIranMobile(phone)) { showMessage('trackMessage','لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.','error'); $('trackPhone').focus(); return; }
+  const button=this; button.disabled=true; button.textContent='در حال بررسی...';
   try {
     const {data,error}=await supabaseClient.rpc('track_order',{p_order_id:orderId,p_phone:phone});
     if(error) throw error;
-    if(!data || data.length===0) {
-      showMessage('trackMessage','سفارشی با این شماره و موبایل پیدا نشد.','error');
-      return;
-    }
-
+    if(!data || data.length===0) { showMessage('trackMessage','سفارشی با این شماره و موبایل پیدا نشد.','error'); return; }
     const order=data[0], status=normalizeStatus(order.status||'new');
     const steps=[['new','ثبت سفارش'],['buying','در حال خرید'],['ready_to_deliver','آماده ارسال'],['delivered','تحویل شد']];
     const activeIndex=Math.max(0,steps.findIndex(s=>s[0]===status));
     const progress=steps.map((s,i)=>'<div class="step '+(i<=activeIndex?'done':'')+'"><div class="dot">'+(i+1)+'</div>'+s[1]+'</div>').join('');
-
     $('trackResult').innerHTML='<div class="result"><h3>جزئیات سفارش شما</h3><div class="info-grid"><div class="info"><span>شماره سفارش</span>'+safeText(order.order_id??orderId)+'</div><div class="info"><span>وضعیت</span>'+safeText(statusLabel(status))+'</div><div class="info"><span>شرح سفارش</span>'+safeText(order.product_name)+'</div><div class="info"><span>مبلغ</span>'+safeText(order.amount??'هنوز مشخص نشده')+'</div><div class="info"><span>تاریخ ثبت</span>'+safeText(formatDate(order.created_at))+'</div></div><div class="progress">'+progress+'</div><div class="status-line">'+safeText(statusLabel(status))+'</div></div>';
     $('trackResult').classList.remove('hidden');
-  } catch(error) {
-    showMessage('trackMessage','خطا در پیگیری: '+(error.message||'خطای نامشخص'),'error');
-  }
-  finally {
-    button.disabled=false;
-    button.textContent='بررسی وضعیت سفارش';
-  }
+  } catch(error) { showMessage('trackMessage','خطا در پیگیری: '+(error.message||'خطای نامشخص'),'error'); }
+  finally { button.disabled=false; button.textContent='بررسی وضعیت سفارش'; }
 });
 
+/* ورود مدیر و کنترل دسترسی با شناسه مدیر تعریف‌شده */
 async function loadAdminOrders() {
-  hideMessage('adminMessage');
-  $('ordersList').innerHTML='<div class="empty">در حال دریافت سفارش‌ها...</div>';
-
+  hideMessage('adminMessage'); $('ordersList').innerHTML='<div class="empty">در حال دریافت سفارش‌ها...</div>';
   try {
     const {data:userData,error:userError}=await supabaseClient.auth.getUser();
     if(userError || !userData.user || userData.user.id!==ADMIN_ID) throw new Error('دسترسی مدیریت برای این حساب فعال نیست.');
-
     const {data,error}=await supabaseClient.from('orders').select('id,customer_name,phone,address,product_name,created_at,amount,status').order('created_at',{ascending:false}).limit(100);
     if(error) throw error;
-
     const orders=data||[];
     $('totalOrders').textContent=orders.length.toLocaleString('fa-IR');
     $('activeOrders').textContent=orders.filter(o=>o.status!=='delivered').length.toLocaleString('fa-IR');
     $('deliveredOrders').textContent=orders.filter(o=>o.status==='delivered').length.toLocaleString('fa-IR');
-
-    if(!orders.length) {
-      $('ordersList').innerHTML='<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
-      return;
-    }
-
+    if(!orders.length) { $('ordersList').innerHTML='<div class="empty">هنوز سفارشی ثبت نشده است.</div>'; return; }
     $('ordersList').innerHTML=orders.map(o=>'<article class="order-card"><div class="order-top"><span class="order-number">سفارش #'+safeText(o.id)+'</span><span class="order-status">'+safeText(statusLabel(o.status))+'</span></div><div class="order-details"><div><span>نام:</span> '+safeText(o.customer_name)+'</div><div><span>موبایل:</span> '+safeText(o.phone)+'</div><div><span>کالا:</span> '+safeText(o.product_name)+'</div><div><span>مبلغ:</span> '+safeText(o.amount??'—')+'</div><div><span>آدرس:</span> '+safeText(o.address)+'</div><div><span>تاریخ:</span> '+safeText(formatDate(o.created_at))+'</div></div><div class="order-actions"><select data-order="'+safeText(o.id)+'" aria-label="تغییر وضعیت سفارش"><option value="new" '+(o.status==='new'?'selected':'')+'>سفارش جدید</option><option value="buying" '+(o.status==='buying'?'selected':'')+'>در حال خرید</option><option value="ready_to_deliver" '+(o.status==='ready_to_deliver'?'selected':'')+'>آماده ارسال</option><option value="delivered" '+(o.status==='delivered'?'selected':'')+'>تحویل داده شد</option></select><button type="button" data-update="'+safeText(o.id)+'">ثبت وضعیت</button></div></article>').join('');
-
     $('ordersList').querySelectorAll('[data-update]').forEach(button=>button.addEventListener('click',async()=>{
-      const id=button.getAttribute('data-update');
-      const select=$('ordersList').querySelector('select[data-order="'+CSS.escape(id)+'"]');
+      const id=button.getAttribute('data-update'),select=$('ordersList').querySelector('select[data-order="'+CSS.escape(id)+'"]');
       button.disabled=true;
-      try {
-        const {error}=await supabaseClient.from('orders').update({status:select.value}).eq('id',id);
-        if(error) throw error;
-        showMessage('adminMessage','وضعیت سفارش به‌روزرسانی شد.','success');
-        await loadAdminOrders();
-      }
-      catch(error) {
-        showMessage('adminMessage','به‌روزرسانی انجام نشد: '+(error.message||'خطای نامشخص'),'error');
-        button.disabled=false;
-      }
+      try { const {error}=await supabaseClient.from('orders').update({status:select.value}).eq('id',id); if(error) throw error; showMessage('adminMessage','وضعیت سفارش به‌روزرسانی شد.','success'); await loadAdminOrders(); }
+      catch(error){showMessage('adminMessage','به‌روزرسانی انجام نشد: '+(error.message||'خطای نامشخص'),'error');button.disabled=false;}
     }));
-  } catch(error) {
-    $('ordersList').innerHTML='';
-    showMessage('adminMessage',error.message||'خطا در دریافت سفارش‌ها.','error');
-  }
+  } catch(error) { $('ordersList').innerHTML=''; showMessage('adminMessage',error.message||'خطا در دریافت سفارش‌ها.','error'); }
 }
-
 $('loginButton').addEventListener('click',async function(){
-  hideMessage('loginMessage');
-  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
-
-  if(!email||!password) {
-    showMessage('loginMessage','ایمیل و رمز عبور را وارد کن.','error');
-    return;
-  }
-
-  this.disabled=true;
-  this.textContent='در حال ورود...';
-
-  try {
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-    if(error) throw error;
-
-    const {data}=await supabaseClient.auth.getUser();
-    if(!data.user||data.user.id!==ADMIN_ID) {
-      await supabaseClient.auth.signOut();
-      throw new Error('این حساب اجازه ورود به مدیریت را ندارد.');
-    }
-
-    $('loginArea').classList.add('hidden');
-    $('adminPanel').classList.remove('hidden');
-    await loadAdminOrders();
-
-    if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') await startOrderNotifications(false);
-  }
-  catch(error) {
-    showMessage('loginMessage','ورود انجام نشد: '+(error.message||'خطای نامشخص'),'error');
-  }
-  finally {
-    this.disabled=false;
-    this.textContent='ورود به پنل مدیریت';
-  }
+  hideMessage('loginMessage'); const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+  if(!email||!password){showMessage('loginMessage','ایمیل و رمز عبور را وارد کن.','error');return;}
+  this.disabled=true;this.textContent='در حال ورود...';
+  try { const {error}=await supabaseClient.auth.signInWithPassword({email,password}); if(error) throw error; const {data}=await supabaseClient.auth.getUser(); if(!data.user||data.user.id!==ADMIN_ID){await supabaseClient.auth.signOut();throw new Error('این حساب اجازه ورود به مدیریت را ندارد.');} $('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');await loadAdminOrders();if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') await startOrderNotifications(false); }
+  catch(error){showMessage('loginMessage','ورود انجام نشد: '+(error.message||'خطای نامشخص'),'error');}
+  finally{this.disabled=false;this.textContent='ورود به پنل مدیریت';}
 });
-
 $('refreshButton').addEventListener('click',loadAdminOrders);
-$('logoutButton').addEventListener('click',async()=>{
-  stopOrderNotifications();
-  await supabaseClient.auth.signOut();
-  $('adminPanel').classList.add('hidden');
-  $('loginArea').classList.remove('hidden');
-  $('adminPassword').value='';
-});
+$('logoutButton').addEventListener('click',async()=>{stopOrderNotifications();await supabaseClient.auth.signOut();$('adminPanel').classList.add('hidden');$('loginArea').classList.remove('hidden');$('adminPassword').value='';});
 
+/* اعلان سفارش جدید: پایش دوره‌ای هنگام باز بودن اپ و ورود مدیر */
 let orderNotificationTimer = null;
 let lastSeenOrderId = 0;
 let serviceWorkerRegistration = null;
@@ -557,17 +413,13 @@ async function pollNewOrders() {
   if(!supabaseClient.auth.getSession) return;
   const {data:sessionData}=await supabaseClient.auth.getSession();
   if(!sessionData.session) return;
-
   const {data:userData}=await supabaseClient.auth.getUser();
   if(!userData.user || userData.user.id!==ADMIN_ID) return;
-
   const {data,error}=await supabaseClient.from('orders').select('id,customer_name,product_name').gt('id',lastSeenOrderId).order('id',{ascending:true}).limit(20);
   if(error) { console.warn('Order notification check:',error.message); return; }
-
   for(const order of (data||[])) {
     const title='سفارش جدید خرمشهر فوری';
     const body='سفارش شماره '+order.id+' از '+(order.customer_name||'مشتری')+' ثبت شد: '+(order.product_name||'');
-
     if('Notification' in window && Notification.permission==='granted') {
       if(serviceWorkerRegistration?.showNotification) {
         serviceWorkerRegistration.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:'khf-order-'+order.id,data:{url:'./#adminPanel'}});
@@ -587,15 +439,12 @@ async function startOrderNotifications(isUserAction) {
     $('notificationStatus').textContent='این مرورگر از اعلان پشتیبانی نمی‌کند.';
     return;
   }
-
   let permission=Notification.permission;
   if(permission==='default' && isUserAction) permission=await Notification.requestPermission();
-
   if(permission!=='granted') {
     $('notificationStatus').textContent='اجازه اعلان داده نشد. از تنظیمات سایت، اعلان‌ها را مجاز کن.';
     return;
   }
-
   try {
     lastSeenOrderId=await getLatestOrderId();
     stopOrderNotifications();
@@ -610,23 +459,10 @@ async function startOrderNotifications(isUserAction) {
 }
 $('enableNotificationsButton').addEventListener('click',()=>startOrderNotifications(true));
 
-supabaseClient.auth.getSession().then(({data})=>{
-  if(data.session) supabaseClient.auth.getUser().then(({data:userData})=>{
-    if(userData.user&&userData.user.id===ADMIN_ID) {
-      $('loginArea').classList.add('hidden');
-      $('adminPanel').classList.remove('hidden');
-      loadAdminOrders().then(()=>{
-        if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') startOrderNotifications(false);
-      });
-    }
-  });
-});
+supabaseClient.auth.getSession().then(({data})=>{if(data.session) supabaseClient.auth.getUser().then(({data:userData})=>{if(userData.user&&userData.user.id===ADMIN_ID){$('loginArea').classList.add('hidden');$('adminPanel').classList.remove('hidden');loadAdminOrders().then(()=>{if(localStorage.getItem('khf_order_notifications')==='1' && 'Notification' in window && Notification.permission==='granted') startOrderNotifications(false);});}});});
 
-if('serviceWorker' in navigator) {
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').then(reg=>{
-    serviceWorkerRegistration=reg;
-  }).catch(error=>console.log('Service Worker:',error)));
-}
+/* ثبت سرویس‌ورکر برای نسخه وب‌اپ */
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./pwabuilder-sw.js').then(reg=>{serviceWorkerRegistration=reg;}).catch(error=>console.log('Service Worker:',error)));}
 }
 </script>
 </body>
