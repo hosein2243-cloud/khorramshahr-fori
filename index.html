@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <meta name="enamad" content="۵۳۲۸۳۶۲۱" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08251e">
@@ -63,7 +64,8 @@ textarea{min-height:88px;resize:vertical}
 .message{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px}
 .message.show{display:block}
 .message.error{background:#e46d6518;color:#ffd8d4;border:1px solid #e46d6540}
-.message.success{background:#31c49518;color:#c9f8e4;border:1px solid #31c49545}\n.field-error{display:none;color:#ffaaa3;font-size:11px;font-weight:700;margin-top:6px;line-height:1.8}.field-error.show{display:block}input.invalid{border-color:#e46d65;box-shadow:0 0 0 2px #e46d6520}
+.message.success{background:#31c49518;color:#c9f8e4;border:1px solid #31c49545}
+.field-error{display:none;color:#ffaaa3;font-size:11px;font-weight:700;margin-top:6px;line-height:1.8}.field-error.show{display:block}input.invalid{border-color:#e46d65;box-shadow:0 0 0 2px #e46d6520}
 .hidden{display:none!important}
 .success-box{margin-top:15px;padding:17px;text-align:center;border:1px solid #31c49570;border-radius:15px;background:#31c49512}
 .success-box strong{display:block;color:var(--gold2);font-size:26px}
@@ -297,30 +299,12 @@ function initializeDeliveryMap(){
 }
 $("toggleMapButton").addEventListener('click',()=>{$("mapPicker").classList.toggle('hidden');if(!$("mapPicker").classList.contains('hidden')) initializeDeliveryMap();});
 $("getLocationButton").addEventListener('click',()=>{
-  // نمایش نقشه قبل از قرار دادن نشانگر GPS
+  // Make sure the map is initialized and visible before GPS places its marker.
   if($("mapPicker").classList.contains('hidden')) $("mapPicker").classList.remove('hidden');
   initializeDeliveryMap();
-  // مرورگرها GPS را فقط در بستر امن HTTPS (یا localhost) اجازه می‌دهند.
-  if(!window.isSecureContext || location.protocol!=='https:'){
-    $("mapStatus").textContent='GPS به اتصال امن HTTPS نیاز دارد. گواهی SSL دامنه khorramshahrfori.ir باید فعال شود؛ تا آن زمان نشانگر را دستی روی نقشه بگذار و «ثبت این موقعیت» را بزن.';
-    return;
-  }
-  if(!navigator.geolocation){$("mapStatus").textContent='مکان‌یابی در این مرورگر پشتیبانی نمی‌شود؛ نشانگر را دستی روی نقشه جابه‌جا کن.';return;}
-  $("mapStatus").textContent='در حال درخواست موقعیت گوشی؛ اگر پنجره اجازه ظاهر شد، «اجازه» را انتخاب کن…';
-  navigator.geolocation.getCurrentPosition(
-    pos=>{
-      const lat=pos.coords.latitude, lon=pos.coords.longitude;
-      if(!deliveryMap) initializeDeliveryMap();
-      updateDraftMarker(lat,lon,true);
-      $("mapStatus").textContent='موقعیت GPS دریافت شد. نشانگر را بررسی کن و برای ذخیره «ثبت این موقعیت» را بزن.';
-    },
-    err=>{
-      if(err.code===1) $("mapStatus").textContent='دسترسی مکان برای این سایت رد شده است. روی آیکون کنار آدرس سایت بزن، تنظیمات سایت را باز کن و مکان (Location) را روی اجازه قرار بده؛ سپس صفحه را تازه‌سازی کن. می‌توانی نشانگر را دستی هم انتخاب کنی.';
-      else if(err.code===2) $("mapStatus").textContent='گوشی موقعیت را پیدا نکرد. GPS/مکان‌یابی گوشی را روشن کن، در فضای باز امتحان کن یا نقطه را دستی روی نقشه انتخاب کن.';
-      else $("mapStatus").textContent='دریافت GPS بیش از حد طول کشید. مکان‌یابی گوشی را روشن کن و دوباره امتحان کن؛ یا نشانگر را دستی روی نقشه بگذار.';
-    },
-    {enableHighAccuracy:true,timeout:25000,maximumAge:0}
-  );
+  if(!navigator.geolocation){$("mapStatus").textContent='GPS در این مرورگر پشتیبانی نمی‌شود؛ می‌توانی نشانگر را دستی جابه‌جا کنی.';return;}
+  $("mapStatus").textContent='در حال دریافت موقعیت فعلی... اجازه دسترسی به مکان را بده.';
+  navigator.geolocation.getCurrentPosition(pos=>{if(!deliveryMap)initializeDeliveryMap();updateDraftMarker(pos.coords.latitude,pos.coords.longitude,true);},err=>{$("mapStatus").textContent=err.code===1?'مجوز مکان برای سایت بسته است. در تنظیمات Chrome برای khorramshahrfori.ir گزینه مکان را روی اجازه قرار بده؛ یا موقعیت را دستی روی نقشه انتخاب کن.':err.code===2?'موقعیت گوشی پیدا نشد؛ مکان‌یابی گوشی را روشن کن یا روی نقشه دستی انتخاب کن.':'GPS زمان‌بر شد؛ مکان‌یابی گوشی را روشن کن یا موقعیت را دستی روی نقشه انتخاب کن.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 });
 $("confirmLocationButton").addEventListener('click',()=>{
   if(draftLatitude===null||draftLongitude===null){$("mapStatus").textContent='اول روی نقشه یک نقطه انتخاب کن یا GPS را بزن.';return;}
