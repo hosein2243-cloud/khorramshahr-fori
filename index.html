@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta name="enamad" content="۵۳۳۸۳۶۲۱" />
+    <meta name="enamad" content="53383621" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08251e">
@@ -129,47 +129,38 @@ footer strong{color:var(--gold2)}
   <div class="section-head"><div class="section-icon">✚</div><h2>ثبت سفارش جدید</h2></div>
   <p class="hint">مشخصاتت رو وارد کن؛ بعد از بررسی، هزینه کالا و خدمات بهت اعلام می‌شه.</p>
   <form id="orderForm" novalidate onsubmit="return false;">
-  <div class="grid">
-    <div class="field"><label for="customerName">نام و نام خانوادگی</label><input id="customerName" type="text" placeholder="نام شما" autocomplete="name"><div class="field-error" id="nameError"></div></div>
-    <div class="field"><label for="customerPhone">شماره موبایل</label><input id="customerPhone" type="tel" inputmode="numeric" placeholder="09xxxxxxxxx" autocomplete="tel"><div class="field-error" id="phoneError"></div></div>
-  </div>
-  <div class="field"><label for="productName">چه کالایی نیاز داری؟</label><textarea id="productName" placeholder="نام کالا، تعداد یا توضیحات لازم"></textarea><div class="field-error" id="productError"></div></div>
-  <div class="field">
-    <label>موقعیت محل تحویل *</label>
-    <button class="location-cta" id="openMapButton" type="button">📍 انتخاب محل تحویل روی نقشه</button>
-    <p class="map-note">برای ثبت سفارش، انتخاب و تأیید موقعیت روی نقشه الزامی است. خدمات فقط در محدوده خرمشهر و آبادان انجام می‌شود.</p>
-    <div id="mapArea" class="hidden">
-      <div class="map-tools">
-        <button class="btn-outline" id="myLocationButton" type="button">📍 موقعیت فعلی من</button>
-        <button class="btn-outline" id="confirmLocationButton" type="button">✓ ثبت این موقعیت</button>
-      </div>
-      <div id="deliveryMap" class="map-box"></div>
-      <p class="map-note">نشانگر را روی محل تحویل بگذار و سپس تأیید کن.</p>
-      <div id="mapStatus" class="map-status"></div>
+    <div class="grid">
+      <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" maxlength="100" placeholder="مثلاً علی محمدی" autocomplete="name" required></div>
+      <div class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" aria-describedby="phoneError" required><small id="phoneError" class="field-error" role="alert"></small></div>
     </div>
-    <div class="field-error" id="locationError"></div>
-    <input type="hidden" id="deliveryLat">
-    <input type="hidden" id="deliveryLng">
-    <input type="hidden" id="deliveryAddress">
-    <button class="btn-outline" id="editAddressButton" type="button">جزئیات</button>
-  </div>
-  <div class="field hidden" id="addressDetailsField"><label for="addressDetails">جزئیات آدرس (پلاک، واحد، توضیح)</label><textarea id="addressDetails" placeholder="مثلاً خیابان، کوچه، پلاک و واحد"></textarea></div>
-  <button class="btn" id="submitOrder" type="button">ثبت سفارش من ✦</button>
-  <div id="orderMessage" class="message"></div>
-  <div id="orderSuccess" class="success-box hidden"><strong>سفارشت با موفقیت ثبت شد!</strong><p>شماره سفارش: <b id="newOrderId"></b></p><p>این شماره رو برای پیگیری نگه دار.</p></div>
+    <div class="field"><label for="details">چه کالایی نیاز داری؟</label><textarea id="details" maxlength="2000" placeholder="نام کالا، تعداد، مدل و توضیحات..." required></textarea></div>
+    <div class="field">
+      <label>موقعیت محل تحویل <span class="required">*</span></label>
+      <button class="location-cta" id="toggleMapButton" type="button">📍 انتخاب محل تحویل روی نقشه</button>
+      <p class="map-note">برای ثبت سفارش، انتخاب و تأیید موقعیت روی نقشه الزامی است. خدمات فقط در محدوده خرمشهر و آبادان انجام می‌شود.</p>
+      <div id="mapPicker" class="hidden">
+        <div class="map-tools"><button class="btn-outline" id="getLocationButton" type="button">📍 موقعیت فعلی من</button><button class="btn-outline" id="confirmLocationButton" type="button">✓ ثبت این موقعیت</button></div>
+        <div id="deliveryMap" class="map-box"></div>
+        <div id="mapStatus" class="map-status">نشانگر را روی محل تحویل بگذار و سپس تأیید کن.</div>
+      </div>
+    </div>
+    <div class="field"><label for="address">جزئیات</label><textarea id="address" maxlength="1000" placeholder="محله، خیابان، کوچه، پلاک و توضیحات محل تحویل..." autocomplete="street-address" required></textarea></div>
+
+    <button class="btn" id="submitOrder" type="submit">ثبت سفارش من ✦</button>
   </form>
+  <div id="orderMessage" class="message"></div>
+  <div id="orderSuccess" class="success-box hidden"><p>سفارشت با موفقیت ثبت شد!</p><strong>شماره سفارش: <span id="newOrderId"></span></strong><p>این شماره رو برای پیگیری نگه دار.</p></div>
 </section>
 
 <section class="section" id="tracking">
   <div class="section-head"><div class="section-icon">⌕</div><h2>پیگیری سفارش</h2></div>
   <p class="hint">شماره سفارش و شماره موبایلی که موقع ثبت وارد کردی رو بنویس.</p>
   <div class="grid">
-    <div class="field"><label for="trackId">شماره سفارش</label><input id="trackId" type="number" placeholder="مثلاً ۱۲۳"></div>
-    <div class="field"><label for="trackPhone">شماره موبایل</label><input id="trackPhone" type="tel" inputmode="numeric" placeholder="09xxxxxxxxx"></div>
+    <div class="field"><label for="trackId">شماره سفارش</label><input id="trackId" type="number" inputmode="numeric" placeholder="شماره سفارش"></div>
+    <div class="field"><label for="trackPhone">شماره موبایل</label><input id="trackPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="شماره موبایل" aria-describedby="trackPhoneError"><small id="trackPhoneError" class="field-error" role="alert"></small></div>
   </div>
   <button class="btn" id="trackButton" type="button">بررسی وضعیت سفارش</button>
-  <div id="trackMessage" class="message"></div>
-  <div id="trackResult" class="hidden"></div>
+  <div id="trackMessage" class="message"></div><div id="trackResult" class="hidden"></div>
 </section>
 
 <section class="section" id="loginArea">
@@ -216,118 +207,149 @@ function showMessage(id, message, type) {
 function hideMessage(id) { $(id).className = 'message'; }
 
 function normalizeIranMobile(value) {
-  return String(value ?? '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+  return String(value ?? '')
+    .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+    .replace(/[\s\-()]/g, '');
 }
-function isValidIranMobile(value) { return /^09\d{9}$/.test(normalizeIranMobile(value)); }
-function safeText(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function isValidIranMobile(value) {
+  return /^09[0-9]{9}$/.test(normalizeIranMobile(value));
+}
+const MOBILE_ERROR_TEXT = 'لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.';
+function updateMobileError(field, errorId, showEmpty) {
+  const errorEl = document.getElementById(errorId);
+  const value = normalizeIranMobile(field.value);
+  const message = !value
+    ? (showEmpty ? 'لطفاً شماره موبایل را وارد کنید.' : '')
+    : (!isValidIranMobile(value) ? MOBILE_ERROR_TEXT : '');
+  field.setCustomValidity(message);
+  field.classList.toggle('invalid', Boolean(message));
+  if (errorEl) {
+    errorEl.textContent = message;
+    errorEl.classList.toggle('show', Boolean(message));
+  }
+}
+[
+  {id:'phone', errorId:'phoneError'},
+  {id:'trackPhone', errorId:'trackPhoneError'}
+].forEach(({id,errorId}) => {
+  const field = document.getElementById(id);
+  if (!field) return;
+  field.addEventListener('input', () => {
+    field.value = normalizeIranMobile(field.value).replace(/[^0-9]/g, '').slice(0, 11);
+    updateMobileError(field, errorId, false);
+  });
+  field.addEventListener('blur', () => updateMobileError(field, errorId, true));
+});
+function formatDate(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString('fa-IR');
 }
 function normalizeStatus(status) {
-  const allowed=['new','buying','ready_to_deliver','delivered'];
-  return allowed.includes(status) ? status : 'new';
+  const aliases = {'جدید':'new','سفارش جدید':'new','در حال خرید':'buying','در حال ارسال':'ready_to_deliver','آماده ارسال':'ready_to_deliver','تحویل داده شد':'delivered','تحویل شد':'delivered'};
+  return aliases[status] || status || 'new';
 }
 function statusLabel(status) {
-  return ({new:'ثبت سفارش',buying:'در حال خرید',ready_to_deliver:'آماده ارسال',delivered:'تحویل شد'})[normalizeStatus(status)];
+  status = normalizeStatus(status);
+  return ({new:'سفارش جدید',buying:'در حال خرید',ready_to_deliver:'آماده ارسال',delivered:'تحویل داده شد'})[status] || status || 'نامشخص';
 }
-function formatDate(value) {
-  if(!value) return '—';
-  try { return new Date(value).toLocaleString('fa-IR'); } catch(e) { return '—'; }
-}
+function safeText(value) { return String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
-/* نقشه نشان و انتخاب موقعیت تحویل */
-let deliveryMap=null, deliveryMarker=null, selectedPoint=null, confirmedPoint=null;
-const KHORRAMSHAHR_CENTER=[30.4397,48.1668];
-const SERVICE_CENTERS=[
-  {name:'خرمشهر',lat:30.4397,lng:48.1668},
-  {name:'آبادان',lat:30.3473,lng:48.2934}
-];
-const SERVICE_RADIUS_KM=14;
-
-function distanceKm(a,b) {
-  const rad=x=>x*Math.PI/180;
-  const dLat=rad(b.lat-a.lat),dLng=rad(b.lng-a.lng);
-  const x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
-  return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+// انتخاب موقعیت تحویل؛ مختصات فقط پس از زدن دکمه تأیید به سفارش فرستاده می‌شود.
+let selectedLatitude=null, selectedLongitude=null, draftLatitude=null, draftLongitude=null;
+let deliveryMap=null, deliveryMarker=null;
+const KHORRAMSHAHR_CENTER=[30.425,48.184];
+const ABADAN_CENTER=[30.347,48.293];
+const BOTH_CITIES_BOUNDS=[[30.29,48.10],[30.49,48.37]];
+function updateDraftMarker(lat,lon,zoom) {
+  draftLatitude=lat; draftLongitude=lon;
+  if(deliveryMarker) deliveryMarker.setLatLng([lat,lon]);
+  else deliveryMarker=L.marker([lat,lon],{draggable:true}).addTo(deliveryMap);
+  deliveryMarker.off('dragend').on('dragend',function(){const p=deliveryMarker.getLatLng();draftLatitude=p.lat;draftLongitude=p.lng;$("mapStatus").textContent='موقعیت انتخابی: '+p.lat.toFixed(6)+', '+p.lng.toFixed(6);});
+  if(zoom!==false) deliveryMap.setView([lat,lon],16);
+  $("mapStatus").textContent='موقعیت روی نقشه: '+lat.toFixed(6)+', '+lon.toFixed(6)+' — برای ثبت سفارش، «تأیید این موقعیت» را بزن.';
 }
-function isInServiceArea(point) {
-  return SERVICE_CENTERS.some(center=>distanceKm(point,center)<=SERVICE_RADIUS_KM);
-}
-function setMapStatus(message) { $('mapStatus').textContent=message; }
-function updateMarker(lat,lng) {
-  selectedPoint={lat:Number(lat),lng:Number(lng)};
-  if(deliveryMarker) deliveryMarker.setLatLng([selectedPoint.lat,selectedPoint.lng]);
-  $('deliveryLat').value=selectedPoint.lat;
-  $('deliveryLng').value=selectedPoint.lng;
-  setMapStatus(isInServiceArea(selectedPoint)?'موقعیت انتخاب‌شده در محدوده خدمات است.':'این موقعیت خارج از محدوده فعلی خدمات خرمشهر و آبادان است؛ لطفاً نقطه دیگری انتخاب کن.');
-}
-function initDeliveryMap() {
-  if(deliveryMap) { deliveryMap.invalidateSize(); return; }
-  deliveryMap=L.map('deliveryMap').setView(KHORRAMSHAHR_CENTER,12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'© OpenStreetMap'
-  }).addTo(deliveryMap);
-  deliveryMarker=L.marker(KHORRAMSHAHR_CENTER,{draggable:true}).addTo(deliveryMap);
-  updateMarker(KHORRAMSHAHR_CENTER[0],KHORRAMSHAHR_CENTER[1]);
-  deliveryMarker.on('dragend',()=>{const p=deliveryMarker.getLatLng();updateMarker(p.lat,p.lng);});
-  deliveryMap.on('click',e=>updateMarker(e.latlng.lat,e.latlng.lng));
-}
-$('openMapButton').addEventListener('click',()=>{
-  $('mapArea').classList.remove('hidden');
-  initDeliveryMap();
-  setTimeout(()=>deliveryMap&&deliveryMap.invalidateSize(),250);
-});
-$('myLocationButton').addEventListener('click',()=>{
-  if(!navigator.geolocation) { setMapStatus('مرورگر امکان دریافت موقعیت را ندارد.'); return; }
-  setMapStatus('در حال دریافت موقعیت فعلی...');
-  navigator.geolocation.getCurrentPosition(pos=>{
-    const lat=pos.coords.latitude,lng=pos.coords.longitude;
-    deliveryMap.setView([lat,lng],16);updateMarker(lat,lng);
-  },()=>setMapStatus('اجازه موقعیت مکانی داده نشد؛ نقطه را روی نقشه دستی انتخاب کن.'),{enableHighAccuracy:true,timeout:15000});
-});
-$('confirmLocationButton').addEventListener('click',()=>{
-  if(!selectedPoint) { $('locationError').textContent='ابتدا محل تحویل را روی نقشه انتخاب کن.';$('locationError').classList.add('show');return; }
-  if(!isInServiceArea(selectedPoint)) { $('locationError').textContent='این موقعیت خارج از محدوده فعلی خدمات خرمشهر و آبادان است؛ لطفاً نقطه دیگری انتخاب کن.';$('locationError').classList.add('show');return; }
-  confirmedPoint={...selectedPoint};
-  $('deliveryAddress').value='مختصات: '+confirmedPoint.lat.toFixed(6)+','+confirmedPoint.lng.toFixed(6);
-  $('locationError').classList.remove('show');
-  $('openMapButton').textContent='✓ موقعیت تحویل تأیید شد';
-  $('openMapButton').style.background='linear-gradient(120deg,#31c495,#0b8b65)';
-  $('openMapButton').style.color='#08251e';
-  $('mapArea').classList.add('hidden');
-});
-$('editAddressButton').addEventListener('click',()=>{$('addressDetailsField').classList.toggle('hidden');});
-
-$('submitOrder').addEventListener('click',async function(){
-  hideMessage('orderMessage');$('orderSuccess').classList.add('hidden');
-  const name=$('customerName').value.trim(),phone=normalizeIranMobile($('customerPhone').value),product=$('productName').value.trim();
-  let valid=true;
-  const fieldError=(id,msg)=>{const el=$(id);el.textContent=msg;el.classList.add('show');valid=false;};
-  ['nameError','phoneError','productError','locationError'].forEach(id=>$(id).classList.remove('show'));
-  if(name.length<2)fieldError('nameError','نام و نام خانوادگی را وارد کن.');
-  if(!isValidIranMobile(phone))fieldError('phoneError','شماره موبایل را به‌صورت ۱۱ رقمی و با 09 وارد کنید.');
-  if(product.length<2)fieldError('productError','شرح کالای موردنیاز را وارد کن.');
-  if(!confirmedPoint)fieldError('locationError','انتخاب و تأیید محل تحویل روی نقشه الزامی است.');
-  if(!valid)return;
-  const address=$('deliveryAddress').value+( $('addressDetails').value.trim()?' | '+$('addressDetails').value.trim():'');
-  const button=this;button.disabled=true;button.textContent='در حال ثبت سفارش...';
+function initializeDeliveryMap(){
+  const mapBox=$("deliveryMap");
+  if(deliveryMap) {setTimeout(()=>deliveryMap.invalidateSize(),250);return;}
+  if(!window.L){$("mapStatus").textContent='کتابخانه نقشه نشان بارگذاری نشد. اتصال اینترنت را بررسی و دوباره نقشه را باز کن.';return;}
   try {
-    const {data,error}=await supabaseClient.rpc('create_order',{
-      p_customer_name:name,p_phone:phone,p_address:address,p_product_name:product
-    });
-    if(error)throw error;
-    const orderId=Array.isArray(data)?data[0]?.id:data?.id??data;
-    $('newOrderId').textContent=String(orderId??'ثبت شد');
-    $('orderSuccess').classList.remove('hidden');
-    showMessage('orderMessage','سفارش با موفقیت ثبت شد.','success');
-    $('orderForm').reset();confirmedPoint=null;selectedPoint=null;
-    $('openMapButton').textContent='📍 انتخاب محل تحویل روی نقشه';
-  } catch(error) {
-    showMessage('orderMessage','ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص'),'error');
-  } finally {button.disabled=false;button.textContent='ثبت سفارش من ✦';}
+    $("mapStatus").textContent='در حال بارگذاری نقشه نشان…';
+    deliveryMap=new L.Map('deliveryMap',{key:'web.88df21eadf89435db549c52a09270223',maptype:'dreamy',poi:true,traffic:false,center:KHORRAMSHAHR_CENTER,zoom:12});
+    // Start centered on Khorramshahr. fitBounds while the picker is hidden can
+    // leave Leaflet/Neshan with a blank tile viewport on mobile; resize after reveal.
+    deliveryMap.setView(KHORRAMSHAHR_CENTER,12);
+    deliveryMap.on('click',e=>updateDraftMarker(e.latlng.lat,e.latlng.lng,false));
+    deliveryMap.on('load',()=>{$("mapStatus").textContent='نقشه نشان بارگذاری شد؛ روی محل تحویل بزن یا نشانگر را جابه‌جا کن.';});
+    deliveryMap.on('tileerror',()=>{$("mapStatus").textContent='نقشه نشان خطا داد. در پنل نشان دامنه سایت و مجوز Web Map را بررسی کن.';});
+    if(selectedLatitude!==null) updateDraftMarker(selectedLatitude,selectedLongitude,false);
+    // Leaflet/Neshan needs a resize after its initially hidden container becomes visible.
+    [100,350,800].forEach(delay=>setTimeout(()=>{if(deliveryMap)deliveryMap.invalidateSize(true);},delay));
+    setTimeout(()=>{
+      if(mapBox && mapBox.querySelector('.leaflet-tile-pane') && mapBox.querySelectorAll('.leaflet-tile-loaded').length===0)
+        $("mapStatus").textContent='نقشه ساخته شد اما کاشی‌ها دریافت نشدند؛ دامنه مجاز کلید نشان را بررسی کن (خرمشهرفوری و دامنه‌ای که سایت با آن باز می‌شود).';
+      else if(deliveryMap) $("mapStatus").textContent='نقشه نشان آماده است؛ روی محل تحویل بزن یا نشانگر را جابه‌جا کن.';
+    },5000);
+  } catch(err) {
+    deliveryMap=null;
+    $("mapStatus").textContent='راه‌اندازی نقشه نشان ناموفق شد. دامنه مجاز کلید و اتصال اینترنت را بررسی کن.';
+    console.error('Neshan map initialization failed:',err);
+  }
+}
+$("toggleMapButton").addEventListener('click',()=>{$("mapPicker").classList.toggle('hidden');if(!$("mapPicker").classList.contains('hidden')) initializeDeliveryMap();});
+$("getLocationButton").addEventListener('click',()=>{
+  // Make sure the map is initialized and visible before GPS places its marker.
+  if($("mapPicker").classList.contains('hidden')) $("mapPicker").classList.remove('hidden');
+  initializeDeliveryMap();
+  if(!navigator.geolocation){$("mapStatus").textContent='GPS در این مرورگر پشتیبانی نمی‌شود؛ می‌توانی نشانگر را دستی جابه‌جا کنی.';return;}
+  $("mapStatus").textContent='در حال دریافت موقعیت فعلی... اجازه دسترسی به مکان را بده.';
+  navigator.geolocation.getCurrentPosition(pos=>{if(!deliveryMap)initializeDeliveryMap();updateDraftMarker(pos.coords.latitude,pos.coords.longitude,true);},err=>{$("mapStatus").textContent=err.code===1?'مجوز مکان برای سایت بسته است. در تنظیمات Chrome برای khorramshahrfori.ir گزینه مکان را روی اجازه قرار بده؛ یا موقعیت را دستی روی نقشه انتخاب کن.':err.code===2?'موقعیت گوشی پیدا نشد؛ مکان‌یابی گوشی را روشن کن یا روی نقشه دستی انتخاب کن.':'GPS زمان‌بر شد؛ مکان‌یابی گوشی را روشن کن یا موقعیت را دستی روی نقشه انتخاب کن.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});
+$("confirmLocationButton").addEventListener('click',()=>{
+  if(draftLatitude===null||draftLongitude===null){$("mapStatus").textContent='اول روی نقشه یک نقطه انتخاب کن یا GPS را بزن.';return;}
+  selectedLatitude=draftLatitude;selectedLongitude=draftLongitude;
+  $("mapStatus").textContent='موقعیت محل تحویل ذخیره شد: '+selectedLatitude.toFixed(6)+', '+selectedLongitude.toFixed(6);
+  $("toggleMapButton").textContent='✓ محل تحویل انتخاب شد؛ برای تغییر لمس کن';
 });
 
-$('trackButton').addEventListener('click',async function(){
-  hideMessage('trackMessage');$('trackResult').classList.add('hidden');
+/* ثبت سفارش با همان تابع امن پایگاه داده */
+$('orderForm').addEventListener('submit', async function(event) {
+  event.preventDefault(); hideMessage('orderMessage'); $('orderSuccess').classList.add('hidden');
+  const customerName=$('name').value.trim(), phone=normalizeIranMobile($('phone').value), address=$('address').value.trim(), productName=$('details').value.trim();
+  if (!phone || !isValidIranMobile(phone)) {
+    updateMobileError($('phone'), 'phoneError', true);
+    $('phone').focus();
+    showMessage('orderMessage', phone ? MOBILE_ERROR_TEXT : 'لطفاً شماره موبایل را وارد کن.','error');
+    return;
+  }
+  if (!customerName || !address || !productName) { showMessage('orderMessage','لطفاً همه قسمت‌ها را کامل کن.','error'); return; }
+  if (selectedLatitude===null || selectedLongitude===null) {
+    showMessage('orderMessage','برای ثبت سفارش، محل تحویل را روی نقشه انتخاب و دکمه «ثبت این موقعیت» را بزن.','error');
+    $('toggleMapButton').scrollIntoView({behavior:'smooth',block:'center'});
+    $('mapPicker').classList.remove('hidden');
+    initializeDeliveryMap();
+    return;
+  }
+  const [southWest,northEast]=BOTH_CITIES_BOUNDS;
+  if (selectedLatitude<southWest[0] || selectedLatitude>northEast[0] || selectedLongitude<southWest[1] || selectedLongitude>northEast[1]) {
+    showMessage('orderMessage','این موقعیت خارج از محدوده فعلی خدمات خرمشهر و آبادان است. لطفاً موقعیت داخل محدوده را انتخاب کن.','error');
+    return;
+  }
+  const button=$('submitOrder'); button.disabled=true; button.textContent='در حال ثبت سفارش...';
+  try {
+    const {data,error}=await supabaseClient.rpc('create_order',{p_customer_name:customerName,p_phone:phone,p_address:address,p_product_name:productName,p_latitude:selectedLatitude,p_longitude:selectedLongitude});
+    if(error) throw error;
+    if(data===null || data===undefined) throw new Error('شماره سفارش از سرور دریافت نشد.');
+    $('newOrderId').textContent=String(data); $('trackId').value=data; $('trackPhone').value=phone;
+    $('orderSuccess').classList.remove('hidden'); $('orderForm').reset(); selectedLatitude=null; selectedLongitude=null; draftLatitude=null; draftLongitude=null; $('mapStatus').textContent='نشانگر را روی محل تحویل بگذار و سپس تأیید کن.'; $('orderSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+  } catch(error) { showMessage('orderMessage','ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص'),'error'); }
+  finally { button.disabled=false; button.textContent='ثبت سفارش من ✦'; }
+});
+
+/* پیگیری سفارش با همان RPC قبلی */
+$('trackButton').addEventListener('click', async function() {
+  hideMessage('trackMessage'); $('trackResult').classList.add('hidden');
   const orderId=Number($('trackId').value), phone=normalizeIranMobile($('trackPhone').value);
   if(!orderId || !phone) { showMessage('trackMessage','شماره سفارش و موبایل را وارد کن.','error'); return; }
   if(!isValidIranMobile(phone)) { showMessage('trackMessage','لطفاً شماره موبایل خود را به‌صورت ۱۱ رقمی و با 09 وارد کنید.','error'); $('trackPhone').focus(); return; }
